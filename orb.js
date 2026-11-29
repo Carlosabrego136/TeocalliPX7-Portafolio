@@ -10,8 +10,9 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-(function () {
+(async function () {
   'use strict';
+  var nextFrame = function () { return new Promise(function (r) { requestAnimationFrame(function () { r(); }); }); };
   var QS = location.search;
   function fail(why) {
     console.warn('[px7] orbe no disponible:', why);
@@ -138,11 +139,20 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     var blobDetail = MOBILE ? 48 : 72;
     blobHolder.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1, blobDetail), blobMat));
 
+    await nextFrame();
     /* ---------------- cinta de hebras de cristal ---------------- */
     function glass(edge, body, glint) {
       return new THREE.ShaderMaterial({
         transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
-        vertexShader: 'varying vec3 vN;varying vec3 vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
+        vertexShader: [
+          'varying vec3 vN;varying vec3 vV;',
+          'void main(){',
+          ' vec4 lp=vec4(position,1.);vec3 ln=normal;',
+          ' #ifdef USE_INSTANCING',
+          '  lp=instanceMatrix*lp;ln=mat3(instanceMatrix)*ln;',
+          ' #endif',
+          ' vec4 mv=modelViewMatrix*lp;vN=normalize(normalMatrix*ln);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}'
+        ].join('\n'),
         fragmentShader: [
           'varying vec3 vN;varying vec3 vV;',
           'void main(){',
@@ -165,23 +175,25 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     function rnd() { seed = seed * 16807 % 2147483647; return (seed - 1) / 2147483646; }
     var strands = [];
     for (var i = 0; i < 16; i++) {
+      if (i % 4 === 3) await nextFrame();
       var k = i / 15 - 0.5, R = 1.6 + k * 0.5 + (rnd() - .5) * .04;
       var tilt = new THREE.Group();
       tilt.rotation.x = k * 0.20 + (rnd() - .5) * .04; tilt.rotation.y = k * 0.07;
       var spin = new THREE.Group(); tilt.add(spin); ringRoot.add(tilt);
       var tube = 0.0035 + rnd() * 0.004;
       spin.add(new THREE.Mesh(new THREE.TorusGeometry(R, tube, 8, MOBILE ? 420 : 640), strandMat));
-      var nb = 3 + Math.floor(rnd() * 5);
+      var nb = 3 + Math.floor(rnd() * 5), micro = (i % 3 === 0) ? 26 : 0;
+      var inst = new THREE.InstancedMesh(beadGeo, beadMat, nb + micro), mtx = new THREE.Matrix4(), idx = 0;
+      inst.frustumCulled = false;
       for (var b = 0; b < nb; b++) {
         var ang = rnd() * Math.PI * 2, sc = 0.022 + rnd() * 0.038; if (rnd() < .18) sc *= 1.6;
-        var m = new THREE.Mesh(beadGeo, beadMat); m.position.set(Math.cos(ang) * R, Math.sin(ang) * R, 0); m.scale.setScalar(sc); spin.add(m);
+        mtx.makeScale(sc, sc, sc).setPosition(Math.cos(ang) * R, Math.sin(ang) * R, 0); inst.setMatrixAt(idx++, mtx);
       }
-      if (i % 3 === 0) {
-        for (var mb = 0; mb < 26; mb++) {
-          var a2 = mb / 26 * Math.PI * 2, s2 = 0.008 + rnd() * 0.008;
-          var mm = new THREE.Mesh(beadGeo, beadMat); mm.position.set(Math.cos(a2) * R, Math.sin(a2) * R, 0); mm.scale.setScalar(s2); spin.add(mm);
-        }
+      for (var mb = 0; mb < micro; mb++) {
+        var a2 = mb / 26 * Math.PI * 2, s2 = 0.008 + rnd() * 0.008;
+        mtx.makeScale(s2, s2, s2).setPosition(Math.cos(a2) * R, Math.sin(a2) * R, 0); inst.setMatrixAt(idx++, mtx);
       }
+      inst.instanceMatrix.needsUpdate = true; spin.add(inst);
       strands.push({ g: spin, sp: (0.09 + rnd() * 0.13) * (i % 2 === 0 ? 1.2 : 1) });
     }
 
@@ -267,8 +279,11 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     }, { passive: true });
 
     /* ---------------- bucle ---------------- */
-    PR = maxPR; resize();
-    var clock = performance.now(), t = 0, frames = 0, accDt = 0, govN = 0, shown = false;
+    PR = Math.min(maxPR, 1.25); resize();
+    await nextFrame();
+    try { if (renderer.compileAsync) await renderer.compileAsync(scene, camera); } catch (e) {}
+    await nextFrame();
+    var clock = performance.now(), t = 0, frames = 0, accDt = 0, govN = 0, shown = false, warm = 0;
     var speedK = REDUCE ? 0.15 : 1, noGov = /[?&]nogov/.test(QS);
 
     renderer.setAnimationLoop(function (now) {
@@ -302,7 +317,16 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
       if (useBloom) composer.render(); else renderer.render(scene, camera);
 
-      if (!shown) { shown = true; canvas.style.opacity = 1; window.__orbOK = true; document.documentElement.classList.add('orb-on'); }
+      /* calentamiento oculto bajo la pantalla de entrada: sube a HD y revela cuando ya va fluido */
+      if (!shown) {
+        warm++;
+        if (warm === 6 && PR < maxPR) { PR = maxPR; resize(); }
+        if (warm >= 30) {
+          shown = true; frames = 0; window.__orbOK = true; document.documentElement.classList.add('orb-on');
+          if (window.__px7Reveal) window.__px7Reveal(); else canvas.style.opacity = 1;
+        }
+        return;
+      }
 
       /* gobernador: si el equipo va lento, baja la resolución poco a poco */
       frames++;
