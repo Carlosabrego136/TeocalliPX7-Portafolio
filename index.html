@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-MX">
 <head>
 <meta charset="utf-8">
 <title>Teocalli PX7 | Sistemas a la medida e IA para tu negocio · Ing. Carlos Abrego (Faiiryz)</title>
@@ -36,6 +36,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23000'/%3E%3Ccircle cx='20' cy='20' r='17' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3Cpath fill='%23fff' d='M11 27v-3h3v-3h3v-3h6v3h3v3h3v3z'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://teocalli-px7.vercel.app/#org","name":"Teocalli PX7","url":"https://teocalli-px7.vercel.app/","logo":"https://teocalli-px7.vercel.app/assets/icon-512.png","image":"https://teocalli-px7.vercel.app/assets/og.jpg","description":"Teocalli PX7: sistemas completos a la medida, páginas web, apps y chats con inteligencia artificial integrados a tu negocio. Ing. Carlos Abrego (Faiiryz), arquitecto e ingeniero full-stack. Atención en México, CDMX, Ecatepec y todo el mundo. 21 proyectos en línea.","founder":{"@id":"https://teocalli-px7.vercel.app/#persona"},"telephone":"+52 55 6888 8544","contactPoint":{"@type":"ContactPoint","telephone":"+52 55 6888 8544","contactType":"customer service","availableLanguage":["es","en"],"areaServed":["MX","US","Worldwide"]}},{"@type":"ProfessionalService","@id":"https://teocalli-px7.vercel.app/#servicio","name":"Teocalli PX7","url":"https://teocalli-px7.vercel.app/","image":"https://teocalli-px7.vercel.app/assets/og.jpg","description":"Teocalli PX7: sistemas completos a la medida, páginas web, apps y chats con inteligencia artificial integrados a tu negocio. Ing. Carlos Abrego (Faiiryz), arquitecto e ingeniero full-stack. Atención en México, CDMX, Ecatepec y todo el mundo. 21 proyectos en línea.","telephone":"+52 55 6888 8544","priceRange":"$$","address":{"@type":"PostalAddress","addressLocality":"Ecatepec de Morelos","addressRegion":"Estado de México","addressCountry":"MX"},"areaServed":[{"@type":"Country","name":"México"},{"@type":"City","name":"Ciudad de México"},{"@type":"City","name":"Ecatepec de Morelos"},{"@type":"Place","name":"Todo el mundo"}],"knowsLanguage":["es","en"],"parentOrganization":{"@id":"https://teocalli-px7.vercel.app/#org"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Servicios","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Sistemas completos a la medida"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Desarrollo de páginas web y aplicaciones"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Integración de inteligencia artificial y chats en sistemas y páginas"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Automatización de procesos"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Visores 3D interactivos"}}]}},{"@type":"Person","@id":"https://teocalli-px7.vercel.app/#persona","name":"Carlos Abrego","alternateName":["Faiiryz","Ing. Carlos Abrego"],"jobTitle":"Arquitecto e Ingeniero Full-Stack","url":"https://teocalli-px7.vercel.app/","worksFor":{"@id":"https://teocalli-px7.vercel.app/#org"},"knowsAbout":["Sistemas a la medida","Desarrollo web","Inteligencia artificial","Chatbots","Automatización","Visores 3D"],"sameAs":["https://github.com/Carlosabrego136"]},{"@type":"WebSite","@id":"https://teocalli-px7.vercel.app/#web","url":"https://teocalli-px7.vercel.app/","name":"Teocalli PX7","inLanguage":"es-MX","publisher":{"@id":"https://teocalli-px7.vercel.app/#org"}}]}</script>
 <style>
 /* ---------- pantalla de entrada ---------- */
@@ -57,203 +59,109 @@
 @keyframes spLetter{to{opacity:1;transform:none}}
 @keyframes spBar{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}#splash .sp-ring,#splash .sp-pyr{stroke-dashoffset:0}#splash .sp-fill,#splash .sp-name span,#splash .sp-bar,#splash .sp-glow{opacity:1;transform:none}#splash .sp-bar i{display:none}#splash{transition-duration:.3s}}
-
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-:root{
-  --accent:#aa88ff;
-  --text:#dddddd;
-  --muted:#8a8a8a;
-  --chip:#1c1c1c;
-  --line:#2a2a2a;
-  --gut:24px;
-  --pt:calc(env(safe-area-inset-top,0px) + 24px);
-  --pl:calc(env(safe-area-inset-left,0px) + 24px);
-  --pr:calc(env(safe-area-inset-right,0px) + 24px);
-  --sheet-h:clamp(300px,46vh,470px);
-  --sheet-h-open:calc(100vh - 76px - env(safe-area-inset-top,0px));
-}
-@supports (height:1dvh){
-  :root{--sheet-h:clamp(300px,46dvh,470px);--sheet-h-open:calc(100dvh - 76px - env(safe-area-inset-top,0px))}
-}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+:root{--txt:#e7e4ee;--mute:rgba(231,228,238,.56);--base:#0f0e14;--acc:#aa88ff;--ui:max(10px,.74vw)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#000;overscroll-behavior:none}
-body{
-  font:14px/1.4 "SF Mono","Menlo","Consolas","Liberation Mono",monospace;
-  letter-spacing:.02em;text-transform:uppercase;color:var(--text);
-  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;
+html,body{height:100%;background:var(--base);color:var(--txt);overflow:hidden;overscroll-behavior:none}
+body{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--ui);letter-spacing:.04em;text-transform:uppercase;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--acc);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity 1s ease .1s}
+html.gl-ready #gl{opacity:1}
+#labs{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;transform-origin:0 100%;font-size:max(9px,.62vw);white-space:nowrap;color:var(--txt);opacity:0;transition:opacity .4s;mix-blend-mode:screen;text-shadow:0 0 6px rgba(0,0,0,.6)}
+.ui{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity 1s ease .3s}
+html.ui-in .ui,html.no-gl .ui{opacity:1}
+.ui>*{pointer-events:auto}
+.t{position:absolute;white-space:nowrap;line-height:1;padding:.5em .6em;margin:-.5em -.6em;transition:opacity .25s}
+.t:hover{opacity:.6}
+#nGrid .o2{opacity:.45}.is-grid #nGrid .o1{opacity:.45}.is-grid #nGrid .o2{opacity:1}
+.logo{position:absolute;left:50%;top:.6%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.35em;padding:.4em .6em}
+.logo svg{width:max(26px,2.3vw);height:auto}.logo i{font-style:normal;font-size:max(9px,.62vw);opacity:.8}
+.brand,.mq{display:none}
+.ttl{position:absolute;left:29%;top:85.7%;font-size:4.5vw;line-height:1;white-space:pre;letter-spacing:.02em;pointer-events:none;font-weight:500}
+.rule{position:absolute;left:57.1%;top:89.7%;width:13.8%;height:1px;background:rgba(231,228,238,.28);pointer-events:none}
+.rule i{position:absolute;top:-4px;width:1px;height:9px;background:var(--txt);transition:left .35s cubic-bezier(.2,.8,.2,1)}
+.pyr{position:absolute;left:50%;top:76%;width:16vw;height:11vw;transform:translateX(-50%);mix-blend-mode:screen;cursor:pointer;opacity:.9}
+.pyr canvas{width:100%;height:100%;display:block}
+.foot{position:absolute;bottom:2.1%;line-height:1}
+.f-sfx{left:1.1%;display:flex;align-items:center;gap:.6em}.f-sfx svg{width:1.3em;height:1.3em}.f-sfx .w{opacity:0}.f-sfx.on .w{opacity:1}
+.f-hub{left:29.1%}.f-vk{left:50%;transform:translateX(-50%)}.f-cp{left:68.8%}
+.pal{position:absolute;right:1%;bottom:2.1%;list-style:none;display:flex;gap:1.1em}
+.pal button{opacity:.5;transition:opacity .2s;padding:.4em 0}.pal button:hover,.pal button.on{opacity:1}
+.toast{position:absolute;left:50%;top:12%;transform:translate(-50%,-6px);opacity:0;transition:.3s;padding:.7em 1.1em;border:1px solid rgba(231,228,238,.3);background:rgba(15,14,20,.7);backdrop-filter:blur(8px);pointer-events:none!important}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(12,11,17,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);clip-path:inset(50% 0 50% 0);visibility:hidden;transition:clip-path .7s cubic-bezier(.77,0,.18,1),visibility 0s .7s}
+.ov.open{clip-path:inset(0);visibility:visible;transition:clip-path .7s cubic-bezier(.77,0,.18,1),visibility 0s}
+.close{right:2%;top:3%;position:absolute;z-index:3}
+.ov-grid{height:100%;display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:6%;padding:8vh 6% 6vh;align-items:center}
+.ov-img{position:relative;justify-self:end;height:100%;max-height:84vh;aspect-ratio:700/1030;border-radius:1.4vw;overflow:hidden;background:#0b0b10}
+.ov-img img{width:100%;height:100%;object-fit:cover;display:block}
+.blocks{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(7,1fr)}
+.blocks i{background:#0b0b10;transition:opacity .01s linear;opacity:1}
+.blocks.go i{opacity:0}
+.ov-txt{max-width:42em;display:flex;flex-direction:column;gap:1.4em}
+.mute{color:var(--mute)}
+.ov-txt h2{font-size:clamp(26px,3.6vw,64px);line-height:1.02;font-weight:500;letter-spacing:.01em}
+.kind{color:var(--acc)}
+.desc{text-transform:none;font-size:max(13px,.95vw);line-height:1.65;color:rgba(231,228,238,.82);letter-spacing:.01em}
+.tags{color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:1em;margin-top:.6em}
+.btn{display:inline-flex;flex-direction:column;gap:.5em;padding:1.1em 1.5em;border:1px solid var(--txt);border-radius:999px;transition:background .25s,color .25s;line-height:1.1}
+.btn:hover{background:var(--txt);color:var(--base)}.btn small{font-size:.85em;opacity:.6;text-transform:none}
+.btn.ghost{border-color:rgba(231,228,238,.35)}
+.ab-grid{height:100%;display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:6%;padding:9vh 6% 6vh}
+.ab-left{display:flex;flex-direction:column;justify-content:space-between;gap:2em}
+.bigq blockquote{font-size:clamp(18px,2.3vw,40px);line-height:1.25;text-transform:none;letter-spacing:0;font-weight:500}
+.bigq figcaption{margin-top:1.2em;color:var(--mute)}
+.who{color:var(--mute);line-height:1.8}
+.ab-right{overflow:auto;padding-right:1em;display:flex;flex-direction:column;gap:2.4em;scrollbar-width:thin;scrollbar-color:rgba(231,228,238,.3) transparent}
+.ab-right section{display:flex;flex-direction:column;gap:1em;padding-top:1.4em;border-top:1px solid rgba(231,228,238,.2)}
+.ab-right h2{font-size:inherit;font-weight:500;color:var(--acc)}
+.ab-right p,.ab-right li{text-transform:none;font-size:max(13px,.9vw);line-height:1.7;letter-spacing:.01em;color:rgba(231,228,238,.85)}
+.ab-right ul{list-style:none;display:flex;flex-direction:column;gap:.3em}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:.8em}.shots img{width:100%;height:auto;border-radius:.6em;border:1px solid rgba(231,228,238,.15)}
+.lnk{text-decoration:underline;text-underline-offset:4px}
+.ab-right .btn{align-self:flex-start}
+/* respaldo sin WebGL */
+#fb{display:none}
+html.no-gl,html.no-gl body{overflow:auto;height:auto}
+html.no-gl #gl,html.no-gl #labs,html.no-gl .ui>:not(.logo):not(.nav){display:none!important}
+html.no-gl .ui{position:static}
+html.no-gl #fb{display:block;padding:7vh 6% 8vh;position:relative}
+html.no-gl .ui .nav,html.no-gl .ui .logo{display:none}
+#fb header{display:flex;flex-direction:column;gap:.6em;margin-bottom:2em}#fb header b{font-size:clamp(20px,3vw,40px);font-weight:500}
+.fbq{text-transform:none;color:var(--mute);margin-bottom:2.4em;line-height:1.6}
+.fbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:1.2em}
+.fbc{display:flex;flex-direction:column;gap:.5em}.fbc img{width:100%;height:auto;border-radius:.8em;display:block}.fbc span{color:var(--mute)}
+.fbt{margin-top:3em}
+.ns{position:relative;z-index:50;padding:1em;background:#0f0e14;text-transform:none}.ns a{display:block;padding:.3em 0}
+html:has(.ns) body{overflow:auto}
+/* teléfono */
+@media (max-width:759px){
+ :root{--ui:max(10px,2.7vw)}
+ #nGrid{left:6%!important;top:4.5%!important}#nInfo{left:auto!important;right:6%!important;top:4.5%!important}
+ #nTalk{left:6%!important;top:1.7%!important}#nProj{left:auto!important;right:6%!important;top:1.7%!important}
+ .logo{top:1.2%}.logo svg{width:30px}
+ .ttl{left:6%;top:82%;font-size:10vw}
+ .rule{left:6%;top:89%;width:50%}
+ .pyr{left:auto;right:2%;top:73%;width:30vw;height:21vw;transform:none}
+ .foot{bottom:2.6%}.f-hub,.f-cp,.f-vk{display:none}.f-sfx{left:6%}
+ .pal{right:6%;gap:.8em}.pal button{font-size:2.3vw}
+ .ov-grid,.ab-grid{grid-template-columns:1fr;gap:1.6em;padding:12vh 6% 4vh;overflow:auto;align-items:start}
+ .ov-img{justify-self:center;height:auto;width:62%;max-height:none}
+ .ov-txt h2{font-size:8vw}.desc{font-size:13px}.ab-right p,.ab-right li{font-size:13px}
+ .ab-left{gap:1.2em}.ab-right{overflow:visible}.bigq blockquote{font-size:19px}
+ .close{top:3.2%;right:6%}
+ .lab{font-size:9px}
 }
-a{color:inherit}
-button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;border:0;background:none;cursor:pointer}
-:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.ov,.ov.open{transition:none}.ui,#gl{transition:none}}
+.ttl,.rule,.pyr{transition:opacity .5s}
+.is-grid .ttl,.is-grid .rule,.is-grid .pyr{opacity:0;pointer-events:none}
 
-#bg{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:none;background:#000}
-.no-gl #bg{display:none}
-.no-gl body{background:radial-gradient(55% 60% at 58% 48%,#1b1330 0%,#07050d 55%,#000 80%)}
-
-/* .ui is NOT a stacking context so plus-lighter text blends with the canvas */
-.ui{position:absolute;top:0;left:0;width:100%;height:100vh;pointer-events:none;z-index:auto}
-@supports (height:1dvh){.ui{height:100dvh}}
-.ui a,.ui button,.list,.sheet{pointer-events:auto}
-
-/* brand */
-.brand{position:absolute;top:var(--pt);left:var(--pl);display:flex;align-items:center;gap:14px;mix-blend-mode:plus-lighter;pointer-events:auto;text-decoration:none}
-.brand svg{width:40px;height:40px;flex:none;display:block}
-.brand-name{font-size:22px;line-height:1;color:#fff;font-weight:400}
-.brand-sub{font-size:13px;font-weight:700;color:#fff;margin-top:5px;line-height:1.2;letter-spacing:.06em;text-shadow:0 0 10px rgba(255,255,255,.55),0 0 2px rgba(255,255,255,.8)}
-
-.counter{position:absolute;top:var(--pt);right:var(--pr);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#0a0a0a;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
-
-/* desktop: sheet is transparent wrapper */
-.sheet{display:contents}
-.grab,.seg,.cta{display:none}
-
-.tags{position:absolute;top:calc(var(--pt) + 96px);left:var(--pl);width:320px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:auto}
-.chip{background:var(--chip);padding:5px 9px;font-size:11px;color:#cfcfcf;transition:background .2s,color .2s;line-height:1.35}
-.chip:hover{background:#2a2a2a}
-.chip.on{background:#e6e6e6;color:#000}
-
-.list{position:absolute;top:calc(var(--pt) + 226px);left:var(--pl);bottom:0;width:320px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
-.list::-webkit-scrollbar{display:none}
-.card{display:block;padding:18px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
-.card[hidden]{display:none}
-.thumb{position:relative;height:160px;border-radius:2px;background:#0a0a0a;overflow:hidden}
-.thumb svg{position:absolute;inset:0;width:100%;height:100%;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.thumb .shot{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.6));pointer-events:none}
-.thumb .idx,.thumb .go{position:absolute;top:8px;z-index:2;font-size:10px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9);transition:color .25s}
-.thumb .idx{left:9px}
-.thumb .go{right:9px;font-size:12px}
-.card:hover .thumb svg,.card:focus-visible .thumb svg,.card:hover .thumb .shot,.card:focus-visible .thumb .shot{transform:scale(1.07)}
-.card:hover .go,.card:focus-visible .go{color:#fff}
-.meta{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:12px;white-space:pre-line}
-.meta .l{color:#fff;min-width:0;overflow-wrap:anywhere}
-.meta .r{color:var(--muted);text-align:right;min-width:0;white-space:pre-line;flex:none}
-.meta .c{display:none}
-
-/* text column */
-.about{position:absolute;right:calc(var(--pr) + 66px);top:50%;transform:translateY(-50%);width:420px;padding:22px 24px;background:rgba(4,4,8,.68);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.1);border-radius:10px;pointer-events:auto}
-.about section+section{margin-top:2.2em}
-.about h2{font-size:14px;font-weight:400;color:var(--accent);margin-bottom:1em}
-.about p{text-align:justify;margin-bottom:1em}
-.about p:last-child{margin-bottom:0}
-.about ul{list-style:inside}
-.about{max-height:calc(100vh - 2*var(--pt) - 20px);max-height:calc(100dvh - 2*var(--pt) - 20px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#333 transparent}
-@media (min-width:961px) and (min-aspect-ratio:1/1){.about{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 38px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 38px),transparent);padding-bottom:38px}}
-.mq{display:none}
-.about .quote{margin:0 0 1.8em;padding-bottom:1.4em;border-bottom:1px solid rgba(255,255,255,.12)}
-.about .quote blockquote{font-size:15px;line-height:1.5;color:#fff;text-transform:none;letter-spacing:.01em}
-.about .quote figcaption{margin-top:.8em;color:var(--accent);font-size:12px;letter-spacing:.12em}
-.about .shots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.about .shots img{width:100%;height:auto;display:block;border:1px solid #2f2f3a;border-radius:4px;background:#0a0a0a}
-.about a.lnk{display:block;text-decoration:underline;margin:4px 0;transition:opacity .3s}
-.about a.lnk:hover{opacity:.7}
-
-@media (max-width:1100px) and (min-width:961px) and (min-aspect-ratio:1/1){
-  .about{right:var(--pr);width:340px;padding:18px 20px}
-  .about p{text-align:left}
-}
-@media (min-width:961px) and (min-aspect-ratio:1/1) and (max-height:720px){
-  .about{font-size:13px;line-height:1.3;padding:16px 18px}
-  .about h2{font-size:13px;margin-bottom:.7em}
-  .about section+section{margin-top:1.5em}
-  .tags{top:calc(var(--pt) + 80px)}
-  .list{top:calc(var(--pt) + 190px)}
-}
-@media (min-width:961px) and (min-aspect-ratio:1/1) and (max-height:600px){
-  .about .optional{display:none}
-}
-
-/* ============ compact: phones, tablets, portrait ============ */
-@media (max-width:960px),(max-aspect-ratio:1/1){
-  :root{--gut:max(16px,env(safe-area-inset-left,0px));--pt:calc(env(safe-area-inset-top,0px) + 16px);--pl:calc(env(safe-area-inset-left,0px) + 16px);--pr:calc(env(safe-area-inset-right,0px) + 16px)}
-  .brand{gap:10px}
-  .brand svg{width:34px;height:34px}
-  .brand-name{font-size:16px}
-  .brand-sub{font-size:12px;margin-top:3px}
-  .counter{width:38px;height:38px;font-size:12px}
-  .about .quote{display:none}
-  .mq{display:block;position:absolute;left:50%;top:calc(var(--pt) + 66px);transform:translateX(-50%);width:min(86vw,360px);margin:0;text-align:center;pointer-events:none;text-transform:none}
-  .mq blockquote{font-size:clamp(13px,3.7vw,16px);line-height:1.5;color:#fff;font-weight:500;letter-spacing:.01em;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.9),0 0 28px rgba(0,0,0,.7)}
-  .mq figcaption{margin-top:.7em;font-size:clamp(10px,2.9vw,12px);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.9)}
-  .sheet[data-open="true"]~.mq{display:none}
-  @media (max-width:380px){.brand-sub{font-size:10px;letter-spacing:.02em}.brand-name{font-size:15px}}
-
-  .sheet{
-    display:flex;flex-direction:column;position:absolute;left:0;right:0;bottom:0;
-    height:var(--sheet-h);padding:0 max(16px,env(safe-area-inset-left,0px)) env(safe-area-inset-bottom,0px);
-    background:rgba(7,7,11,.8);-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3);
-    border-top:1px solid #2a2a33;border-radius:18px 18px 0 0;
-    transition:height .4s cubic-bezier(.2,.8,.2,1);
-    box-shadow:0 -20px 60px rgba(0,0,0,.6);
-  }
-  .sheet[data-open="true"]{height:var(--sheet-h-open)}
-  .grab{display:flex;align-items:center;justify-content:center;height:26px;width:100%;flex:none;touch-action:none;margin-top:2px}
-  .grab i{display:block;width:38px;height:4px;border-radius:4px;background:#3b3b46}
-  .seg{display:flex;gap:6px;flex:none;touch-action:none}
-  .seg button{flex:1;padding:10px 8px;font-size:12px;border:1px solid var(--line);border-radius:999px;color:#bdbdbd;display:flex;justify-content:center;gap:8px;align-items:center;min-height:40px}
-  .seg button[aria-selected="true"]{background:#e6e6e6;color:#000;border-color:#e6e6e6}
-  .seg b{font-weight:400;opacity:.65}
-
-  .tags{position:static;width:auto;flex:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px calc(-1*max(16px,env(safe-area-inset-left,0px))) 0;padding:0 max(16px,env(safe-area-inset-left,0px));-webkit-overflow-scrolling:touch}
-  .tags::-webkit-scrollbar{display:none}
-  .chip{flex:none;padding:9px 13px;font-size:12px;border-radius:999px}
-
-  .list{
-    position:static;width:auto;flex:1;min-height:0;margin-top:8px;
-    display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:20px;align-content:start;
-    -webkit-overflow-scrolling:touch;padding-bottom:20px;
-  }
-  .card{display:flex;align-items:center;gap:14px;padding:12px 0}
-  .thumb{flex:none;width:108px;height:72px}
-  .thumb .idx{display:none}
-  .thumb .go{top:5px;right:6px;font-size:11px}
-  .meta{flex:1;min-width:0;flex-direction:column;gap:3px;margin-top:0;font-size:12px}
-  .meta .r{text-align:left;font-size:11px}
-  .meta .d{display:none}
-  .meta .c{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
-  .sheet[data-tab="info"] .tags,.sheet[data-tab="info"] .list{display:none}
-  .sheet[data-tab="projects"] .about{display:none}
-  .about{
-    position:static;transform:none;width:auto;right:auto;top:auto;mix-blend-mode:normal;background:none;border:0;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none;
-    flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:18px 0 20px;scrollbar-width:none;color:#e8e8e8
-  }
-  .about::-webkit-scrollbar{display:none}
-  .about p{text-align:left}
-  .about .optional{display:block}
-  .cta{
-    display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;padding:15px 18px;border-radius:999px;
-    background:#e6e6e6;color:#000;text-decoration:none;font-size:13px;min-height:48px
-  }
-}
-/* tablets in portrait: breathe a little */
-@media (min-width:700px) and (max-width:960px),(min-width:700px) and (max-aspect-ratio:1/1){
-  .brand-name{font-size:18px}
-  .sheet{padding-left:28px;padding-right:28px}
-  .tags{margin-left:-28px;margin-right:-28px;padding:0 28px}
-}
-/* phone / short landscape: side panel */
-@media (max-width:960px) and (max-height:520px) and (orientation:landscape){
-  .mq{display:none}
-  :root{--panel-w:min(48vw,440px)}
-  .sheet{top:0;left:auto;right:0;bottom:0;width:var(--panel-w);height:auto !important;border-radius:0;border-top:0;border-left:1px solid #2a2a33;padding-top:max(10px,env(safe-area-inset-top,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-shadow:-20px 0 60px rgba(0,0,0,.6);transition:none}
-  .grab{display:none}
-  .counter{right:calc(var(--panel-w) + 12px)}
-  .list{grid-template-columns:1fr}
-  .brand-sub{display:none}
-}
-/* very small phones */
-@media (max-width:359px){
-  .brand-name{font-size:14px}
-  .card{gap:10px}
-  .thumb{width:92px}
-}
-
-@media (prefers-reduced-motion:reduce){
-  .thumb svg,.sheet{transition:none}
-}
-noscript .ns{position:absolute;inset:0;overflow:auto;padding:100px 24px 24px;pointer-events:auto;background:#000}
-noscript .ns a{display:block;margin:6px 0}
 </style>
 <noscript><style>#splash{display:none}</style></noscript>
 </head>
@@ -269,758 +177,119 @@ noscript .ns a{display:block;margin:6px 0}
   <div class="sp-name" aria-hidden="true"><span style="--i:0">T</span><span style="--i:1">E</span><span style="--i:2">O</span><span style="--i:3">C</span><span style="--i:4">A</span><span style="--i:5">L</span><span style="--i:6">L</span><span style="--i:7">I</span></div>
   <div class="sp-bar"><i></i></div>
 </div>
+
 <script>
 (function(){
-  var t0=performance.now(),el=document.getElementById('splash'),done=false;
+  var t0=performance.now(),el=document.getElementById('splash'),done=false,root=document.documentElement;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var MIN=reduce?500:2700;
   window.__px7Reveal=function(){
     if(done)return;done=true;
     var wait=Math.max(0,MIN-(performance.now()-t0));
     setTimeout(function(){
-      var c=document.getElementById('bg');if(c)c.style.opacity=1;
-      el.classList.add('out');
+      window.__px7Shown=true;el.classList.add('out');
+      try{window.dispatchEvent(new Event('px7:shown'))}catch(e){}
       setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},1300);
     },wait);
   };
-  setTimeout(window.__px7Reveal,14000);
+  setTimeout(function(){if(!window.__galOK)root.classList.add('no-gl');window.__px7Reveal()},12000);
 })();
 </script>
-<canvas id="bg" aria-hidden="true"></canvas>
+
+<h1 class="sr-only">Teocalli PX7: sistemas a la medida e inteligencia artificial para tu negocio</h1>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="labs" aria-hidden="true"></div>
 
 <div class="ui">
-  <a class="brand" href="#" aria-label="Teocalli PX7 — inicio">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#fff" stroke-width="1.6"/><path fill="#fff" d="M11 27v-3h3v-3h3v-3h6v3h3v3h3v3z"/><path d="M18.5 27v-3h3v3z" fill="#000"/></svg>
-    <div>
-      <h1 class="brand-name">Teocalli PX7</h1>
-      <div class="brand-sub">Faiiryz — Ing. Carlos Abrego</div>
-    </div>
-  </a>
+  <div class="brand"><b>TEOCALLI PX7</b><span>FAIIRYZ — ING. CARLOS ABREGO</span></div>
+  <figure class="mq"><blockquote>“Quien tiene un porqué para vivir encontrará casi siempre el cómo.”</blockquote><figcaption>— Friedrich Nietzsche</figcaption></figure>
 
-  <div class="counter" id="counter" aria-label="Proyectos visibles">21</div>
+  <button class="t nav" id="nProj" style="left:31.1%;top:1.7%" type="button">PROYECTOS</button>
+  <button class="t nav" id="nGrid" style="left:37.5%;top:4.5%" type="button" aria-pressed="false" aria-label="Cambiar entre lista y rejilla"><span class="o1">LISTA</span>/<span class="o2">REJILLA</span></button>
+  <button class="logo" id="nLogo" type="button" aria-label="Teocalli PX7 · volver al inicio">
+    <svg viewBox="0 0 40 46" aria-hidden="true" fill="none" stroke="#e7e4ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="22" r="17.5"/><path d="M11 29v-3h3v-3h3v-3h6v3h3v3h3v3z"/><path d="M18.5 29v-3h3v3z"/></svg>
+    <i>PX7</i>
+  </button>
+  <button class="t nav" id="nInfo" style="left:61.6%;top:4.5%" type="button">INFO</button>
+  <a class="t nav" id="nTalk" style="left:66.4%;top:1.7%" href="https://wa.me/525568888544?text=Hola%20Faiiryz%2C%20vi%20tu%20portafolio%20de%20Teocalli%20PX7" target="_blank" rel="noopener noreferrer">HABLEMOS ↗</a>
 
-  <section class="sheet" id="sheet" data-tab="projects" data-open="false" aria-label="Proyectos">
-    <button class="grab" id="grab" type="button" aria-label="Expandir o contraer lista" aria-expanded="false"><i></i></button>
-    <div class="seg" role="tablist">
-      <button type="button" role="tab" aria-selected="true" data-tab="projects">Proyectos <b id="segCount">21</b></button>
-      <button type="button" role="tab" aria-selected="false" data-tab="info">Contacto</button>
-    </div>
+  <div class="ttl" id="ttl" aria-live="off">ENVIOS AYORA</div>
+  <div class="rule"><i id="tick"></i></div>
+  <div class="pyr" id="pyr" role="button" tabindex="0" aria-label="Avanzar la galería"><canvas></canvas></div>
 
-    <div class="tags" id="tags" role="group" aria-label="Filtrar proyectos"></div>
-    <div class="list" id="list" role="list"></div>
-
-    <aside class="about" id="about">
-      <figure class="quote">
-        <blockquote>“Quien tiene un porqué para vivir encontrará casi siempre el cómo.”</blockquote>
-        <figcaption>— Friedrich Nietzsche</figcaption>
-      </figure>
-      <section>
-        <h2>Info</h2>
-        <p>Sitios reales, funcionando hoy. Toca cualquier tarjeta para verlo en vivo y escríbeme para platicar de tu proyecto.</p>
-      </section>
-      <section>
-        <h2>Estudio</h2>
-        <p>Teocalli PX7 desarrolla sistemas completos a la medida: plataformas web, paneles, apps y automatizaciones. También integro inteligencia artificial en tus sistemas o páginas: chats, asistentes y flujos que atienden a tus clientes.</p>
-        <p>Ing. Carlos Abrego (Faiiryz): arquitecto e ingeniero full-stack, especialista en crear y adaptar sistemas de IA.</p>
-      </section>
-      <section class="feat">
-        <h2>Entorno propio · Faiiryz</h2>
-        <p>Faiiryz es el entorno de desarrollo que diseñé y construí yo mismo: un IDE en español con terminal real, Git y despliegue integrados.</p>
-        <div class="shots">
-          <img src="assets/ide.webp" alt="Faiiryz, entorno de desarrollo propio: editor, explorador de archivos y terminal" width="900" height="562" loading="lazy" decoding="async">
-          <img src="assets/splash.webp" alt="Pantalla de inicio de Faiiryz, IDE profesional en español" width="900" height="545" loading="lazy" decoding="async">
-        </div>
-      </section>
-      <section>
-        <h2>Woow · IA propia</h2>
-        <p>Woow es la inteligencia artificial privada de Teocalli PX7, desarrollada por la empresa para integrarla en los sistemas de sus clientes.</p>
-      </section>
-      <section class="optional">
-        <h2>Servicios</h2>
-        <ul>
-          <li>Sistemas completos a la medida</li>
-          <li>Plataformas web y apps</li>
-          <li>IA y chats integrados a tu negocio</li>
-          <li>Automatización</li>
-          <li>Visores 3D</li>
-        </ul>
-      </section>
-      <section>
-        <h2>Contacto</h2>
-        <a class="lnk" href="https://wa.me/525568888544?text=Hola%20Faiiryz%2C%20vi%20tu%20portafolio%20de%20Teocalli%20PX7" target="_blank" rel="noopener noreferrer">WhatsApp → +52 55 6888 8544</a>
-        <a class="lnk" href="#">Inicio → Teocalli PX7</a>
-        <a class="cta" href="https://wa.me/525568888544?text=Hola%20Faiiryz%2C%20vi%20tu%20portafolio%20de%20Teocalli%20PX7" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp ↗</a>
-      </section>
-    </aside>
-  </section>
-  <figure class="mq" aria-label="Lema"><blockquote>“Quien tiene un porqué para vivir encontrará casi siempre el cómo.”</blockquote><figcaption>— Friedrich Nietzsche</figcaption></figure>
+  <button class="t foot f-sfx" id="sfx" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path class="w" d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.6a6 6 0 0 1 0 8.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>SONIDO</button>
+  <span class="foot f-hub">SISTEMAS A LA MEDIDA</span>
+  <span class="foot f-vk">TEOCALLI PX7</span>
+  <span class="foot f-cp">©2026</span>
+  <ul class="pal" id="pal" aria-label="Color de fondo">
+    <li><button type="button" data-c="negro" aria-pressed="false">NEGRO</button></li>
+    <li><button type="button" data-c="rojo" aria-pressed="false">ROJO</button></li>
+    <li><button type="button" data-c="verde" class="on" aria-pressed="true">VERDE</button></li>
+    <li><button type="button" data-c="amarillo" aria-pressed="false">AMARILLO</button></li>
+    <li><button type="button" data-c="azul" aria-pressed="false">AZUL</button></li>
+  </ul>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
+
+<section class="ov" id="detail" role="dialog" aria-modal="true" aria-label="Detalle del proyecto" aria-hidden="true">
+  <button class="close t" id="dClose" type="button" data-close>CERRAR</button>
+  <div class="ov-grid">
+    <div class="ov-img"><img id="dImg" alt="" width="700" height="1030"><div class="blocks" id="dBlocks"></div></div>
+    <div class="ov-txt">
+      <p class="mute" id="dNum"></p>
+      <h2 id="dName"></h2>
+      <p class="kind" id="dKind"></p>
+      <p class="desc" id="dDesc"></p>
+      <p class="tags" id="dTags"></p>
+      <div class="acts">
+        <a class="btn" id="dVisit" href="#" target="_blank" rel="noopener noreferrer">VER SITIO EN VIVO ↗<small id="dUrl"></small></a>
+        <a class="btn ghost" id="dWa" href="https://wa.me/525568888544?text=Hola%20Faiiryz%2C%20vi%20tu%20portafolio%20de%20Teocalli%20PX7" target="_blank" rel="noopener noreferrer">HABLEMOS POR WHATSAPP ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ov" id="about" role="dialog" aria-modal="true" aria-label="Información de Teocalli PX7" aria-hidden="true">
+  <button class="close t" type="button" data-close>CERRAR</button>
+  <div class="ab-grid">
+    <div class="ab-left">
+      <p class="mute">TEOCALLI PX7</p>
+      <figure class="bigq"><blockquote>“Quien tiene un porqué para vivir encontrará casi siempre el cómo.”</blockquote><figcaption>— Friedrich Nietzsche</figcaption></figure>
+      <p class="who">FAIIRYZ — ING. CARLOS ABREGO<br>ARQUITECTO E INGENIERO FULL-STACK</p>
+    </div>
+    <div class="ab-right panel-scroll">
+      <section><h2>INFO</h2><p>Sitios reales, funcionando hoy. Toca cualquier tarjeta para ver el detalle, abrirlo en vivo y escríbeme para platicar de tu proyecto.</p></section>
+      <section><h2>ESTUDIO</h2>
+        <p>Teocalli PX7 desarrolla sistemas completos a la medida: plataformas web, paneles, apps y automatizaciones. También integro inteligencia artificial en tus sistemas o páginas: chats, asistentes y flujos que atienden a tus clientes.</p>
+        <p>Ing. Carlos Abrego (Faiiryz): arquitecto e ingeniero full-stack, especialista en crear y adaptar sistemas de IA.</p></section>
+      <section><h2>ENTORNO PROPIO · FAIIRYZ</h2>
+        <p>Faiiryz es el entorno de desarrollo que diseñé y construí yo mismo: un IDE en español con terminal real, Git y despliegue integrados.</p>
+        <div class="shots"><img src="assets/ide.webp" alt="Faiiryz, entorno de desarrollo propio: editor, explorador de archivos y terminal" width="900" height="562" loading="lazy" decoding="async"><img src="assets/splash.webp" alt="Pantalla de inicio de Faiiryz, IDE profesional en español" width="900" height="545" loading="lazy" decoding="async"></div></section>
+      <section><h2>WOOW · IA PROPIA</h2><p>Woow es la inteligencia artificial privada de Teocalli PX7, desarrollada por la empresa para integrarla en los sistemas de sus clientes.</p></section>
+      <section><h2>SERVICIOS</h2><ul><li>Sistemas completos a la medida</li><li>Plataformas web y apps</li><li>IA y chats integrados a tu negocio</li><li>Automatización</li><li>Visores 3D</li></ul></section>
+      <section><h2>CONTACTO</h2>
+        <a class="lnk" href="https://wa.me/525568888544?text=Hola%20Faiiryz%2C%20vi%20tu%20portafolio%20de%20Teocalli%20PX7" target="_blank" rel="noopener noreferrer">WhatsApp → +52 55 6888 8544</a>
+        <a class="btn" href="https://wa.me/525568888544?text=Hola%20Faiiryz%2C%20vi%20tu%20portafolio%20de%20Teocalli%20PX7" target="_blank" rel="noopener noreferrer">ESCRIBIR POR WHATSAPP ↗</a></section>
+    </div>
+  </div>
+</section>
+
+<main id="fb" aria-label="Proyectos">
+  <header><b>TEOCALLI PX7</b><span>FAIIRYZ — ING. CARLOS ABREGO</span></header>
+  <p class="fbq">“Quien tiene un porqué para vivir encontrará casi siempre el cómo.” — Friedrich Nietzsche</p>
+  <div class="fbg"><a class="fbc" href="https://enviosayorafenix.com" target="_blank" rel="noopener noreferrer"><img src="assets/k01.webp" alt="Envíos Ayora Fénix · Sistema QR + WhatsApp" width="350" height="515" loading="lazy" decoding="async"><b>Envíos Ayora Fénix</b><span>Sistema QR + WhatsApp</span></a><a class="fbc" href="https://ranking.padellife.mx" target="_blank" rel="noopener noreferrer"><img src="assets/k02.webp" alt="Pádel Life · Ranking por parejas" width="350" height="515" loading="lazy" decoding="async"><b>Pádel Life</b><span>Ranking por parejas</span></a><a class="fbc" href="https://creartive-art-video.vercel.app" target="_blank" rel="noopener noreferrer"><img src="assets/k03.webp" alt="Creative Art Video · Sitio de videografía" width="350" height="515" loading="lazy" decoding="async"><b>Creative Art Video</b><span>Sitio de videografía</span></a><a class="fbc" href="https://mk-deporte.vercel.app" target="_blank" rel="noopener noreferrer"><img src="assets/k04.webp" alt="MKDeporte · Landing ropa deportiva" width="350" height="515" loading="lazy" decoding="async"><b>MKDeporte</b><span>Landing ropa deportiva</span></a><a class="fbc" href="https://www.mundopeptidosmexico.com.mx" target="_blank" rel="noopener noreferrer"><img src="assets/k05.webp" alt="Mundo Péptidos México · Sitio web comercial" width="350" height="515" loading="lazy" decoding="async"><b>Mundo Péptidos México</b><span>Sitio web comercial</span></a><a class="fbc" href="https://peptaralabs.mx" target="_blank" rel="noopener noreferrer"><img src="assets/k06.webp" alt="Peptara Labs · Landing institucional" width="350" height="515" loading="lazy" decoding="async"><b>Peptara Labs</b><span>Landing institucional</span></a><a class="fbc" href="https://quantium-global-4tcu.vercel.app" target="_blank" rel="noopener noreferrer"><img src="assets/k07.webp" alt="Quantium Global · Inteligencia de mercado" width="350" height="515" loading="lazy" decoding="async"><b>Quantium Global</b><span>Inteligencia de mercado</span></a><a class="fbc" href="https://quantium-six.vercel.app" target="_blank" rel="noopener noreferrer"><img src="assets/k08.webp" alt="Quantium Security · Antipiratería para cursos en video" width="350" height="515" loading="lazy" decoding="async"><b>Quantium Security</b><span>Antipiratería para cursos en video</span></a><a class="fbc" href="https://panel-system.vercel.app" target="_blank" rel="noopener noreferrer"><img src="assets/k09.webp" alt="Panel System · Panel de gestión" width="350" height="515" loading="lazy" decoding="async"><b>Panel System</b><span>Panel de gestión</span></a><a class="fbc" href="https://fh-cleaning-service.vercel.app" target="_blank" rel="noopener noreferrer"><img src="assets/k10.webp" alt="FH Cleaning Service · Sitio de servicios · EE. UU." width="350" height="515" loading="lazy" decoding="async"><b>FH Cleaning Service</b><span>Sitio de servicios · EE. UU.</span></a><a class="fbc" href="https://visor3d.puranova.com.mx" target="_blank" rel="noopener noreferrer"><img src="assets/k11.webp" alt="Visor 3D Puranova · Visor 3D interactivo" width="350" height="515" loading="lazy" decoding="async"><b>Visor 3D Puranova</b><span>Visor 3D interactivo</span></a><a class="fbc" href="https://www.puranova.com.mx" target="_blank" rel="noopener noreferrer"><img src="assets/k12.webp" alt="Puranova · Sitio corporativo" width="350" height="515" loading="lazy" decoding="async"><b>Puranova</b><span>Sitio corporativo</span></a><a class="fbc" href="https://itzli-platform.vercel.app" target="_blank" rel="noopener noreferrer"><img src="assets/k13.webp" alt="Itzli Platform · Alertas sísmicas · PWA" width="350" height="515" loading="lazy" decoding="async"><b>Itzli Platform</b><span>Alertas sísmicas · PWA</span></a><a class="fbc" href="https://c-arime.vercel.app" target="_blank" rel="noopener noreferrer"><img src="assets/k14.webp" alt="C-Arime · Invitación digital XV años" width="350" height="515" loading="lazy" decoding="async"><b>C-Arime</b><span>Invitación digital XV años</span></a><a class="fbc" href="https://text-pdf-swart.vercel.app" target="_blank" rel="noopener noreferrer"><img src="assets/k15.webp" alt="TextoPDF Pro · Editor de texto a PDF" width="350" height="515" loading="lazy" decoding="async"><b>TextoPDF Pro</b><span>Editor de texto a PDF</span></a><a class="fbc" href="https://star-clean.vercel.app" target="_blank" rel="noopener noreferrer"><img src="assets/k16.webp" alt="Star Clean · Sitio · lavado a domicilio" width="350" height="515" loading="lazy" decoding="async"><b>Star Clean</b><span>Sitio · lavado a domicilio</span></a><a class="fbc" href="https://red-neuronal-coral.vercel.app" target="_blank" rel="noopener noreferrer"><img src="assets/k17.webp" alt="Faiiryz.Mind · Cerebro digital · red neuronal" width="350" height="515" loading="lazy" decoding="async"><b>Faiiryz.Mind</b><span>Cerebro digital · red neuronal</span></a><a class="fbc" href="https://traductor-burocracia.vercel.app" target="_blank" rel="noopener noreferrer"><img src="assets/k18.webp" alt="Traductor de Burocracia · Documentos oficiales MX" width="350" height="515" loading="lazy" decoding="async"><b>Traductor de Burocracia</b><span>Documentos oficiales MX</span></a><a class="fbc" href="https://legacy-lens-pi.vercel.app" target="_blank" rel="noopener noreferrer"><img src="assets/k19.webp" alt="Legacy Lens · Análisis de código legacy" width="350" height="515" loading="lazy" decoding="async"><b>Legacy Lens</b><span>Análisis de código legacy</span></a><a class="fbc" href="https://dashboard-dinametra-pavon.vercel.app" target="_blank" rel="noopener noreferrer"><img src="assets/k20.webp" alt="Dinametra Dashboard · Panel de control" width="350" height="515" loading="lazy" decoding="async"><b>Dinametra Dashboard</b><span>Panel de control</span></a><a class="fbc" href="https://www.machtiaeducacion.com" target="_blank" rel="noopener noreferrer"><img src="assets/k21.webp" alt="Club Machtia · Plataforma educativa" width="350" height="515" loading="lazy" decoding="async"><b>Club Machtia</b><span>Plataforma educativa</span></a></div>
+  <p class="fbt"><a class="btn" href="https://wa.me/525568888544?text=Hola%20Faiiryz%2C%20vi%20tu%20portafolio%20de%20Teocalli%20PX7" target="_blank" rel="noopener noreferrer">ESCRIBIR POR WHATSAPP ↗</a></p>
+</main>
 
 <div class="sr-only">
   <h2>Teocalli PX7: sistemas a la medida e inteligencia artificial para tu negocio</h2>
   <p>Teocalli PX7 desarrolla sistemas completos a la medida, páginas web, aplicaciones, paneles y automatizaciones, e integra inteligencia artificial, chats y asistentes en los sistemas o páginas de sus clientes. Dirigido por el Ing. Carlos Abrego (Faiiryz), arquitecto e ingeniero full-stack. Atención en México, Ciudad de México, Ecatepec de Morelos y a clientes de todo el mundo. Contacto por WhatsApp: +52 55 6888 8544.</p>
+  <nav aria-label="Proyectos publicados"><ul><li><a href="https://enviosayorafenix.com">Envíos Ayora Fénix</a> — Sistema QR + WhatsApp. Sistema de captura por QR y seguimiento de envíos con avisos automáticos por WhatsApp para un negocio de reconexión y paquetería.</li><li><a href="https://ranking.padellife.mx">Pádel Life</a> — Ranking por parejas. Ranking en línea por parejas para un club de pádel, con posiciones siempre actualizadas.</li><li><a href="https://creartive-art-video.vercel.app">Creative Art Video</a> — Sitio de videografía. Sitio web para una marca de videografía, con su portafolio audiovisual.</li><li><a href="https://mk-deporte.vercel.app">MKDeporte</a> — Landing ropa deportiva. Landing de ropa deportiva para mujer, pensada para verse perfecta en el celular.</li><li><a href="https://www.mundopeptidosmexico.com.mx">Mundo Péptidos México</a> — Sitio web comercial. Sitio web comercial de dos páginas para una marca de venta de péptidos en México.</li><li><a href="https://peptaralabs.mx">Peptara Labs</a> — Landing institucional. Landing institucional para mayoristas y distribuidores, con contacto por WhatsApp.</li><li><a href="https://quantium-global-4tcu.vercel.app">Quantium Global</a> — Inteligencia de mercado. Plataforma de inteligencia de mercado con flujo de opciones y análisis de datos financieros.</li><li><a href="https://quantium-six.vercel.app">Quantium Security</a> — Antipiratería para cursos en video. Protección antipiratería para cursos en video, pensada para plataformas educativas.</li><li><a href="https://panel-system.vercel.app">Panel System</a> — Panel de gestión. Panel de gestión para administrar la operación de un negocio desde un solo lugar.</li><li><a href="https://fh-cleaning-service.vercel.app">FH Cleaning Service</a> — Sitio de servicios · EE. UU.. Sitio de servicios de limpieza para el mercado de Estados Unidos.</li><li><a href="https://visor3d.puranova.com.mx">Visor 3D Puranova</a> — Visor 3D interactivo. Visor 3D interactivo que se explora directamente en el navegador.</li><li><a href="https://www.puranova.com.mx">Puranova</a> — Sitio corporativo. Sitio corporativo de la empresa Puranova.</li><li><a href="https://itzli-platform.vercel.app">Itzli Platform</a> — Alertas sísmicas · PWA. Aplicación web instalable con alertas sísmicas y de emergencia en tiempo real para Ecatepec.</li><li><a href="https://c-arime.vercel.app">C-Arime</a> — Invitación digital XV años. Invitación digital para XV años con los detalles del evento.</li><li><a href="https://text-pdf-swart.vercel.app">TextoPDF Pro</a> — Editor de texto a PDF. Herramienta para escribir texto y convertirlo a PDF directamente en el navegador.</li><li><a href="https://star-clean.vercel.app">Star Clean</a> — Sitio · lavado a domicilio. Sitio para un servicio de lavado a domicilio.</li><li><a href="https://red-neuronal-coral.vercel.app">Faiiryz.Mind</a> — Cerebro digital · red neuronal. Cerebro digital en forma de red neuronal interactiva.</li><li><a href="https://traductor-burocracia.vercel.app">Traductor de Burocracia</a> — Documentos oficiales MX. Herramienta con IA que explica en lenguaje claro los documentos oficiales de México.</li><li><a href="https://legacy-lens-pi.vercel.app">Legacy Lens</a> — Análisis de código legacy. Herramienta con IA para entender y analizar código legacy.</li><li><a href="https://dashboard-dinametra-pavon.vercel.app">Dinametra Dashboard</a> — Panel de control. Panel de control con indicadores y datos del negocio en un solo tablero.</li><li><a href="https://www.machtiaeducacion.com">Club Machtia</a> — Plataforma educativa. Plataforma educativa en línea para el club Machtia.</li></ul></nav>
 </div>
-<noscript>
-  <div class="ns">
-    <p>Teocalli PX7 — Faiiryz (Ing. Carlos Abrego) — WhatsApp +52 55 6888 8544</p>
-    <a href="https://enviosayorafenix.com">enviosayorafenix.com</a>
-    <a href="https://ranking.padellife.mx">ranking.padellife.mx</a>
-    <a href="https://creartive-art-video.vercel.app">creartive-art-video.vercel.app</a>
-    <a href="https://mk-deporte.vercel.app">mk-deporte.vercel.app</a>
-    <a href="https://www.mundopeptidosmexico.com.mx">mundopeptidosmexico.com.mx</a>
-    <a href="https://peptaralabs.mx">peptaralabs.mx</a>
-    <a href="https://quantium-global-4tcu.vercel.app">quantium-global-4tcu.vercel.app</a>
-    <a href="https://quantium-six.vercel.app">quantium-six.vercel.app</a>
-    <a href="https://panel-system.vercel.app">panel-system.vercel.app</a>
-    <a href="https://fh-cleaning-service.vercel.app">fh-cleaning-service.vercel.app</a>
-    <a href="https://visor3d.puranova.com.mx">visor3d.puranova.com.mx</a>
-    <a href="https://www.puranova.com.mx">puranova.com.mx</a>
-    <a href="https://itzli-platform.vercel.app">itzli-platform.vercel.app</a>
-    <a href="https://c-arime.vercel.app">c-arime.vercel.app</a>
-    <a href="https://text-pdf-swart.vercel.app">text-pdf-swart.vercel.app</a>
-    <a href="https://star-clean.vercel.app">star-clean.vercel.app</a>
-    <a href="https://red-neuronal-coral.vercel.app">red-neuronal-coral.vercel.app</a>
-    <a href="https://traductor-burocracia.vercel.app">traductor-burocracia.vercel.app</a>
-    <a href="https://legacy-lens-pi.vercel.app">legacy-lens-pi.vercel.app</a>
-    <a href="https://dashboard-dinametra-pavon.vercel.app">dashboard-dinametra-pavon.vercel.app</a>
-    <a href="https://www.machtiaeducacion.com">machtiaeducacion.com</a>
-  </div>
-</noscript>
+<noscript><div class="ns"><p>Teocalli PX7 — Faiiryz (Ing. Carlos Abrego) — WhatsApp +52 55 6888 8544</p><a href="https://enviosayorafenix.com">enviosayorafenix.com</a><a href="https://ranking.padellife.mx">ranking.padellife.mx</a><a href="https://creartive-art-video.vercel.app">creartive-art-video.vercel.app</a><a href="https://mk-deporte.vercel.app">mk-deporte.vercel.app</a><a href="https://www.mundopeptidosmexico.com.mx">mundopeptidosmexico.com.mx</a><a href="https://peptaralabs.mx">peptaralabs.mx</a><a href="https://quantium-global-4tcu.vercel.app">quantium-global-4tcu.vercel.app</a><a href="https://quantium-six.vercel.app">quantium-six.vercel.app</a><a href="https://panel-system.vercel.app">panel-system.vercel.app</a><a href="https://fh-cleaning-service.vercel.app">fh-cleaning-service.vercel.app</a><a href="https://visor3d.puranova.com.mx">visor3d.puranova.com.mx</a><a href="https://www.puranova.com.mx">puranova.com.mx</a><a href="https://itzli-platform.vercel.app">itzli-platform.vercel.app</a><a href="https://c-arime.vercel.app">c-arime.vercel.app</a><a href="https://text-pdf-swart.vercel.app">text-pdf-swart.vercel.app</a><a href="https://star-clean.vercel.app">star-clean.vercel.app</a><a href="https://red-neuronal-coral.vercel.app">red-neuronal-coral.vercel.app</a><a href="https://traductor-burocracia.vercel.app">traductor-burocracia.vercel.app</a><a href="https://legacy-lens-pi.vercel.app">legacy-lens-pi.vercel.app</a><a href="https://dashboard-dinametra-pavon.vercel.app">dashboard-dinametra-pavon.vercel.app</a><a href="https://www.machtiaeducacion.com">machtiaeducacion.com</a></div></noscript>
 
-<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
-<script>
-/* ======================================================================
-   TEOCALLI PX7 — portafolio
-   1) UI: filtros, tarjetas, hoja móvil
-   2) Partículas GPU + fluido controlado por el cursor
-   ====================================================================== */
-(function(){
-'use strict';
-
-/* ------------------------------ DATA ------------------------------ */
-var PROJECTS=[
-  {n:'Envíos Ayora Fénix',k:'Sistema QR + WhatsApp',u:'https://enviosayorafenix.com',t:['Sistemas','Web'],m:'grid'},
-  {n:'Pádel Life',k:'Ranking por parejas',u:'https://ranking.padellife.mx',t:['Sistemas','Web'],m:'bars'},
-  {n:'Creative Art Video',k:'Sitio de videografía',u:'https://creartive-art-video.vercel.app',t:['Web'],m:'rings'},
-  {n:'MKDeporte',k:'Landing ropa deportiva',u:'https://mk-deporte.vercel.app',t:['Landing'],m:'dots'},
-  {n:'Mundo Péptidos México',k:'Sitio web comercial',u:'https://www.mundopeptidosmexico.com.mx',t:['Web'],m:'nodes'},
-  {n:'Peptara Labs',k:'Landing institucional',u:'https://peptaralabs.mx',t:['Landing'],m:'dots'},
-  {n:'Quantium Global',k:'Inteligencia de mercado',u:'https://quantium-global-4tcu.vercel.app',t:['Datos','Web'],m:'bars'},
-  {n:'Quantium Security',k:'Antipiratería para cursos en video',u:'https://quantium-six.vercel.app',t:['Datos','Web'],m:'bars'},
-  {n:'Panel System',k:'Panel de gestión',u:'https://panel-system.vercel.app',t:['Paneles','Sistemas'],m:'grid'},
-  {n:'FH Cleaning Service',k:'Sitio de servicios · EE. UU.',u:'https://fh-cleaning-service.vercel.app',t:['Web'],m:'rings'},
-  {n:'Visor 3D Puranova',k:'Visor 3D interactivo',u:'https://visor3d.puranova.com.mx',t:['3D','Web'],m:'cube'},
-  {n:'Puranova',k:'Sitio corporativo',u:'https://www.puranova.com.mx',t:['Web'],m:'rings'},
-  {n:'Itzli Platform',k:'Alertas sísmicas · PWA',u:'https://itzli-platform.vercel.app',t:['PWA','Sistemas'],m:'waves'},
-  {n:'C-Arime',k:'Invitación digital XV años',u:'https://c-arime.vercel.app',t:['Landing'],m:'dots'},
-  {n:'TextoPDF Pro',k:'Editor de texto a PDF',u:'https://text-pdf-swart.vercel.app',t:['Herramientas'],m:'doc'},
-  {n:'Star Clean',k:'Sitio · lavado a domicilio',u:'https://star-clean.vercel.app',t:['Web'],m:'rings'},
-  {n:'Faiiryz.Mind',k:'Cerebro digital · red neuronal',u:'https://red-neuronal-coral.vercel.app',t:['IA','Herramientas'],m:'nodes'},
-  {n:'Traductor de Burocracia',k:'Documentos oficiales MX',u:'https://traductor-burocracia.vercel.app',t:['IA','Herramientas'],m:'doc'},
-  {n:'Legacy Lens',k:'Análisis de código legacy',u:'https://legacy-lens-pi.vercel.app',t:['IA','Herramientas'],m:'nodes'},
-  {n:'Dinametra Dashboard',k:'Panel de control',u:'https://dashboard-dinametra-pavon.vercel.app',t:['Paneles','Datos'],m:'bars'},
-  {n:'Club Machtia',k:'Plataforma educativa',u:'https://www.machtiaeducacion.com',t:['Sistemas','Web'],m:'grid'}
-];
-var TAGS=['Todos','Web','Landing','Sistemas','Paneles','IA','3D','Datos','Herramientas','PWA'];
-
-/* ------------------------- generative thumbs ------------------------- */
-function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-var A='#aa88ff';
-function cubeSvg(cx,cy,s,op){var w=s*.866,h=s*.5;return '<g fill="none" stroke="'+A+'" stroke-width="1.2" opacity="'+op+'"><path d="M'+cx+' '+(cy-s)+'L'+(cx+w)+' '+(cy-h)+'V'+(cy+h)+'L'+cx+' '+(cy+s)+'L'+(cx-w)+' '+(cy+h)+'V'+(cy-h)+'Z"/><path d="M'+cx+' '+cy+'L'+(cx+w)+' '+(cy-h)+'M'+cx+' '+cy+'L'+(cx-w)+' '+(cy-h)+'M'+cx+' '+cy+'V'+(cy+s)+'"/></g>'}
-var MOTIFS={
-  grid:function(r){var s='',x,y,i;for(x=0;x<=320;x+=20)s+='<path d="M'+x+' 0V160" stroke="#242424"/>';for(y=0;y<=160;y+=20)s+='<path d="M0 '+y+'H320" stroke="#242424"/>';
-    for(i=0;i<24;i++){x=Math.floor(r()*16)*20;y=Math.floor(r()*8)*20;s+='<rect x="'+(x+3)+'" y="'+(y+3)+'" width="14" height="14" fill="'+A+'" opacity="'+(.12+r()*.55).toFixed(2)+'"/>'}return s},
-  rings:function(r){var cx=110+r()*100,cy=55+r()*50,s='',i;for(i=1;i<=8;i++)s+='<circle cx="'+cx.toFixed(0)+'" cy="'+cy.toFixed(0)+'" r="'+(i*17)+'" fill="none" stroke="'+(i%3?A:'#e6e6e6')+'" stroke-opacity="'+(.7-i*.07).toFixed(2)+'" stroke-width="1"/>';
-    s+='<circle cx="'+cx.toFixed(0)+'" cy="'+cy.toFixed(0)+'" r="3" fill="#fff"/>';return s},
-  dots:function(r){var cx=70+r()*180,cy=30+r()*100,s='',x,y,d,rad;for(x=8;x<320;x+=13)for(y=8;y<160;y+=13){d=Math.hypot(x-cx,y-cy);rad=3.6-d/36;if(rad>.35)s+='<circle cx="'+x+'" cy="'+y+'" r="'+rad.toFixed(2)+'" fill="'+A+'" opacity=".85"/>'}return s},
-  bars:function(r){var s='',i,h,pts=[];for(i=0;i<18;i++){h=18+r()*95;s+='<rect x="'+(14+i*17)+'" y="'+(148-h).toFixed(0)+'" width="10" height="'+h.toFixed(0)+'" fill="'+A+'" opacity="'+(.2+.6*h/113).toFixed(2)+'"/>';pts.push((19+i*17)+','+(142-h-r()*14).toFixed(0))}
-    return s+'<polyline points="'+pts.join(' ')+'" fill="none" stroke="#e6e6e6" stroke-opacity=".7" stroke-width="1"/>'},
-  nodes:function(r){var p=[],i,j,s='';for(i=0;i<17;i++)p.push([18+r()*284,14+r()*130]);
-    for(i=0;i<p.length;i++)for(j=i+1;j<p.length;j++)if(Math.hypot(p[i][0]-p[j][0],p[i][1]-p[j][1])<88)s+='<path d="M'+p[i][0].toFixed(0)+' '+p[i][1].toFixed(0)+'L'+p[j][0].toFixed(0)+' '+p[j][1].toFixed(0)+'" stroke="#3c3c46"/>';
-    for(i=0;i<p.length;i++)s+='<circle cx="'+p[i][0].toFixed(0)+'" cy="'+p[i][1].toFixed(0)+'" r="'+(i%4?2.4:4)+'" fill="'+(i%4?'#d8d8d8':A)+'"/>';return s},
-  cube:function(r){return cubeSvg(210,70,44,.4)+cubeSvg(150,86,52,1)+'<path d="M30 140H290" stroke="#242424"/>'},
-  doc:function(r){var s='',i,k;for(k=2;k>=0;k--){s+='<rect x="'+(96+k*18)+'" y="'+(20+k*10)+'" width="110" height="124" rx="3" fill="#0d0d12" stroke="'+(k?'#34343e':A)+'" stroke-opacity="'+(k?1:.9)+'"/>'}
-    for(i=0;i<8;i++)s+='<path d="M114 '+(44+i*13)+'H'+(114+40+r()*44).toFixed(0)+'" stroke="#8a8a8a" stroke-opacity=".6"/>';return s},
-  waves:function(r){var s='',i;for(i=1;i<=9;i++)s+='<circle cx="160" cy="150" r="'+(i*18)+'" fill="none" stroke="'+A+'" stroke-opacity="'+(.9-i*.09).toFixed(2)+'"/>';
-    return s+'<circle cx="160" cy="150" r="4" fill="#fff"/><path d="M20 150H300" stroke="#242424"/>'}
-};
-function thumb(m,seed){var r=rng(seed*7919+101);return '<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'+MOTIFS[m](r)+'</svg>'}
-function pad(n){return n<10?'0'+n:''+n}
-function host(u){return u.replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/$/,'')}
-
-/* ------------------------------ UI ------------------------------ */
-var $=function(s){return document.querySelector(s)};
-var listEl=$('#list'),tagsEl=$('#tags'),counterEl=$('#counter'),segCount=$('#segCount'),sheet=$('#sheet');
-var cards=[];
-var SHOTS={1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,10:1,11:1,12:1,13:1,14:1,15:1,16:1,17:1,18:1,19:1,20:1,21:1};
-PROJECTS.forEach(function(p,i){
-  var a=document.createElement('a');
-  a.className='card';a.href=p.u;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('role','listitem');
-  a.setAttribute('aria-label',p.n+' — '+p.k+' (se abre en una pestaña nueva)');
-  a.innerHTML='<div class="thumb">'+thumb(p.m,i+1)+(SHOTS[i+1]?'<img class="shot" src="assets/p'+pad(i+1)+'.webp" alt="Captura de '+p.n+'" width="640" height="320" loading="lazy" decoding="async" onerror="this.remove()">':'')+'<span class="idx">'+pad(i+1)+'</span><span class="go" aria-hidden="true">↗</span></div>'+
-    '<div class="meta"><div class="l"></div><div class="r"></div></div>';
-  a.querySelector('.l').textContent=p.n+'\n'+p.k;
-  a.querySelector('.r').innerHTML='<span class="d">'+pad(i+1)+' / '+pad(PROJECTS.length)+'\nVer sitio ↗</span><span class="c"></span>';
-  a.querySelector('.r .c').textContent=host(p.u);
-  a.title=host(p.u);
-  listEl.appendChild(a);cards.push({el:a,t:p.t});
-});
-var chips=[];
-TAGS.forEach(function(t,i){
-  var b=document.createElement('button');b.type='button';b.className='chip'+(i===0?' on':'');b.textContent=t;b.setAttribute('aria-pressed',i===0?'true':'false');
-  b.addEventListener('click',function(){applyFilter(t)});tagsEl.appendChild(b);chips.push(b);
-});
-function applyFilter(tag){
-  var n=0;
-  cards.forEach(function(c){var ok=tag==='Todos'||c.t.indexOf(tag)>-1;c.el.hidden=!ok;if(ok)n++});
-  chips.forEach(function(b){var on=b.textContent===tag;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
-  counterEl.textContent=pad(n);segCount.textContent=n;listEl.scrollTop=0;
-}
-applyFilter('Todos');
-
-/* sheet (compact layouts) */
-var grab=$('#grab');
-function setOpen(v){sheet.dataset.open=v?'true':'false';grab.setAttribute('aria-expanded',v?'true':'false');layoutDirty=true}
-grab.addEventListener('click',function(){setOpen(sheet.dataset.open!=='true')});
-Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(b){
-  b.addEventListener('click',function(){
-    sheet.dataset.tab=b.dataset.tab;
-    Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
-  });
-});
-var sy=null;
-['grab'].forEach(function(){});
-var drag=document.querySelector('.grab'),seg=document.querySelector('.seg');
-[drag,seg].forEach(function(el){
-  el.addEventListener('touchstart',function(e){sy=e.touches[0].clientY},{passive:true});
-  el.addEventListener('touchend',function(e){
-    if(sy===null)return;var dy=e.changedTouches[0].clientY-sy;sy=null;
-    if(dy<-28)setOpen(true);else if(dy>28)setOpen(false);
-  },{passive:true});
-});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
-
-/* ======================= PARTICLES ======================= */
-/* Tres motores, de mejor a más compatible. Si uno falla (o dibuja una imagen vacía), pasa al siguiente:
-   1) gpu     : WebGL2 + simulación en GPU + fluido real (equipos modernos)
-   2) cpu-gl  : simulación en CPU + dibujo WebGL (cualquier WebGL, incluso WebGL1 / equipos viejos)
-   3) cpu-2d  : simulación en CPU + Canvas 2D (sin WebGL)                                         */
-var layoutDirty=true;
-var compactMQ=window.matchMedia('(max-width: 960px), (max-aspect-ratio: 1/1)');
-var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var UA=navigator.userAgent||'';
-var COARSE=window.matchMedia('(pointer: coarse)').matches;
-var PHONE=/Android.+Mobile|iPhone|iPod|Windows Phone/i.test(UA)||Math.min(screen.width,screen.height)<600;
-var IS_MOBILE=PHONE||COARSE;
-var QS=location.search;
-var DEBUG=/[?&]debug/.test(QS);
-var HALF=Math.tan(15*Math.PI/180)*7;     // media altura visible a 7 unidades de la cámara
-
-/* ---------- entrada (ratón / touch), compartida por todos los motores ---------- */
-var Input={x:window.innerWidth/2,y:window.innerHeight/2,px:window.innerWidth/2,py:window.innerHeight/2,last:0,ghost:false};
-function setPointer(x,y,start){
-  if(Input.ghost||start){Input.px=x;Input.py=y;Input.ghost=false}
-  Input.x=x;Input.y=y;Input.last=performance.now();
-}
-window.addEventListener('mousemove',function(e){setPointer(e.clientX,e.clientY,false)},{passive:true});
-window.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')return;setPointer(e.clientX,e.clientY,false)},{passive:true});
-window.addEventListener('touchstart',function(e){var t=e.touches[0];if(t)setPointer(t.clientX,t.clientY,true)},{passive:true});
-window.addEventListener('touchmove',function(e){var t=e.touches[0];if(t)setPointer(t.clientX,t.clientY,false)},{passive:true});
-function cmap(v,a,b,c,d){var t=Math.min(Math.max((v-a)/(b-a),0),1);return c+(d-c)*t}
-
-/* ---------- posición/escala de la figura según el layout ---------- */
-function layoutTarget(W,H){
-  var aspect=W/H;
-  if(!compactMQ.matches){
-    var f=Math.min(1,Math.max(.7,W/1500));
-    if(aspect<1.45)f*=Math.max(.8,aspect/1.45);
-    return {x:.343+Math.max(0,(1300-W)/1300)*1.6,y:.16,s:f};
-  }
-  var r=sheet.getBoundingClientRect(),x0=0,x1=W,y0=0,y1=H;
-  if(r.width<W*.7&&r.height>H*.8){x1=r.left}          // panel lateral
-  else{y0=Math.min(64,H*.12);var q=document.querySelector('.mq'),qr=q&&q.offsetParent!==null?q.getBoundingClientRect():null;if(qr)y0=Math.max(y0,qr.bottom+8);y1=r.top}                 // hoja inferior
-  y1=Math.max(y1,y0+120);x1=Math.max(x1,x0+120);
-  var cx=(x0+x1)/2,cy=(y0+y1)/2,fw=x1-x0,fh=y1-y0,halfW=HALF*aspect,ppw=H/(2*HALF);
-  return {x:.195+(cx/W*2-1)*halfW,y:(1-cy/H*2)*HALF,s:Math.min(1,.78*Math.min(fw,fh)/(2.9*ppw))};
-}
-
-/* ---------- forma (SDF) y ruido, versión JS para los motores CPU ---------- */
-function sdfJS(x,y,z){
-  var rr=Math.sqrt(x*x+y*y+z*z);if(rr>0.8)return rr-0.7;
-  var th=Math.atan2(y,x),rad=Math.sqrt(x*x+y*y);
-  var zc=0.09*Math.sin(th+0.8)+0.03*Math.sin(2*th-0.6);
-  var qx=rad-0.2,qy=z-zc,a=1.5*th+0.6,ca=Math.cos(a),sa=Math.sin(a);
-  var rx=ca*qx+sa*qy,ry=(-sa*qx+ca*qy)*1.55;
-  var r=0.07+0.03*Math.sin(2*th+0.5)+0.012*Math.sin(5*th+2);
-  return (Math.sqrt(rx*rx+ry*ry)-r)*0.7;
-}
-var CK=[[7.3,-4.1,5.2,1.3,1],[-3.9,8.7,2.4,4.1,.7],[4.4,3.3,-9.1,2.2,.5],[-6.1,5.5,3.7,.4,1],[2.8,-7.9,6.3,5.0,.7],[9.2,2.1,4.6,3.3,.5],[5.1,6.6,-4.8,2.9,1],[-8.3,-2.7,5.9,.9,.7],[3.2,-6.2,-7.4,4.7,.5]];
-var CG=[new Float64Array(3),new Float64Array(3),new Float64Array(3)],CGX=CG[0],CGY=CG[1],CGZ=CG[2],CURL=[0,0,0];
-function curlJS(px,py,pz){
-  px*=4;py*=4;pz*=4;CGX[0]=CGX[1]=CGX[2]=CGY[0]=CGY[1]=CGY[2]=CGZ[0]=CGZ[1]=CGZ[2]=0;
-  for(var i=0;i<9;i++){var k=CK[i],c=Math.cos(k[0]*px+k[1]*py+k[2]*pz+k[3])*k[4],j=(i/3)|0;CGX[j]+=c*k[0];CGY[j]+=c*k[1];CGZ[j]+=c*k[2]}
-  var cx=CGY[2]-CGZ[1],cy=CGZ[0]-CGX[2],cz=CGX[1]-CGY[0],l=Math.sqrt(cx*cx+cy*cy+cz*cz)+1e-6;
-  CURL[0]=cx/l;CURL[1]=cy/l;CURL[2]=cz/l;
-}
-
-/* ---------- simulación en CPU (se actualiza una parte de las partículas por frame) ---------- */
-function CpuSim(n){
-  var i;this.n=n;this.nAct=n;this.cur=0;
-  this.pos=new Float32Array(n*3);this.org=new Float32Array(n*3);this.rnd=new Float32Array(n*4);
-  for(i=0;i<n*3;i++){this.org[i]=Math.random()*2-1;this.pos[i]=this.org[i]}
-  for(i=0;i<n*4;i++)this.rnd[i]=Math.random();
-  this.F=64;this.fvx=new Float32Array(4096);this.fvy=new Float32Array(4096);this.fd=new Float32Array(4096);
-}
-CpuSim.prototype.splat=function(a,b,aspect,r,vx,vy){
-  var F=this.F,rx=3*r/aspect,ry=3*r;
-  var x0=Math.max(0,Math.floor((Math.min(a[0],b[0])-rx)*F)),x1=Math.min(F-1,Math.ceil((Math.max(a[0],b[0])+rx)*F));
-  var y0=Math.max(0,Math.floor((Math.min(a[1],b[1])-ry)*F)),y1=Math.min(F-1,Math.ceil((Math.max(a[1],b[1])+ry)*F));
-  var bax=(b[0]-a[0])*aspect,bay=b[1]-a[1],bb=Math.max(bax*bax+bay*bay,1e-8),x,y,pax,pay,h,dx,dy,g,id;
-  for(y=y0;y<=y1;y++)for(x=x0;x<=x1;x++){
-    pax=((x+.5)/F-a[0])*aspect;pay=(y+.5)/F-a[1];
-    h=Math.min(Math.max((pax*bax+pay*bay)/bb,0),1);dx=pax-bax*h;dy=pay-bay*h;
-    g=Math.exp(-(dx*dx+dy*dy)/(r*r));id=y*F+x;
-    this.fvx[id]+=g*vx;this.fvy[id]+=g*vy;this.fd[id]+=g;
-  }
-};
-CpuSim.prototype.decay=function(HZ){
-  var kv=Math.pow(.95,HZ),kd=Math.pow(.94,HZ),i;
-  for(i=0;i<4096;i++){this.fvx[i]*=kv;this.fvy[i]*=kv;this.fd[i]*=kd}
-};
-/* count = cuántas partículas actualizar en este frame; pv = proyección*vista*modelo; fm = matriz 3x3 del flujo */
-CpuSim.prototype.step=function(count,time,HZ,pv,fm,push){
-  var n=this.nAct,pos=this.pos,org=this.org,F=this.F,k=Math.min(HZ*n/count,12),pull=1-Math.pow(.5,k),
-      c0=0.0002*k,sw=0.0005*k,sp=0.0002*k,h=0.001,t5=time*0.05,i,j,x,y,z,s,nx,ny,nz,l,w,u,v,id,fx,fy,vx,vy,d,ux,uy,uz,e=pv;
-  for(j=0;j<count;j++){
-    i=this.cur;this.cur=(this.cur+1)%n;var o=i*3;
-    x=pos[o];y=pos[o+1];z=pos[o+2];
-    if(x*x+y*y+z*z>0.49){x*=.5;y*=.5;z*=.5}
-    curlJS(x*0.1+t5,y*0.1+t5,z*0.1+t5);x+=CURL[0]*c0;y+=CURL[1]*c0;z+=CURL[2]*c0;
-    s=sdfJS(x,y,z);nx=(sdfJS(x+h,y,z)-s)/h;ny=(sdfJS(x,y+h,z)-s)/h;nz=(sdfJS(x,y,z+h)-s)/h;
-    l=Math.sqrt(nx*nx+ny*ny+nz*nz)+1e-9;nx/=l;ny/=l;nz/=l;
-    l=Math.sqrt(x*x+y*y+z*z)+1e-6;ux=x/l;uy=y/l;uz=z/l;
-    x+=(uy*nz-uz*ny)*sw;y+=(uz*nx-ux*nz)*sw;z+=(ux*ny-uy*nx)*sw;
-    x-=nx*s*pull;y-=ny*s*pull;z-=nz*s*pull;
-    x+=(org[o]-x)*sp;y+=(org[o+1]-y)*sp;z+=(org[o+2]-z)*sp;
-    w=e[3]*x+e[7]*y+e[11]*z+e[15];
-    if(w>0){
-      u=(e[0]*x+e[4]*y+e[8]*z+e[12])/w*.5+.5;v=(e[1]*x+e[5]*y+e[9]*z+e[13])/w*.5+.5;
-      if(u>0&&u<1&&v>0&&v<1){
-        id=((v*F)|0)*F+((u*F)|0);d=this.fd[id];if(d>1)d=1;
-        if(d>0.001){vx=this.fvx[id];vy=this.fvy[id];
-          fx=fm[0]*vx+fm[3]*vy;fy=fm[1]*vx+fm[4]*vy;var fz=fm[2]*vx+fm[5]*vy,m=0.0001*k*push*d;
-          x+=fx*m;y+=fy*m;z+=fz*m}
-      }
-    }
-    pos[o]=x;pos[o+1]=y;pos[o+2]=z;
-  }
-};
-
-/* ---------- utilidades ---------- */
-function freshCanvas(){
-  var old=document.getElementById('bg'),c=document.createElement('canvas');
-  c.id='bg';c.setAttribute('aria-hidden','true');old.parentNode.replaceChild(c,old);return c;
-}
-function makeMatcap(THREE){
-  var c=document.createElement('canvas');c.width=c.height=64;var x=c.getContext('2d');
-  var g=x.createRadialGradient(24,22,2,32,32,32);g.addColorStop(0,'#f2f2f2');g.addColorStop(.45,'#9a9a9a');g.addColorStop(.8,'#4a4a4a');g.addColorStop(1,'#1c1c1c');
-  x.fillStyle=g;x.fillRect(0,0,64,64);var t=new THREE.CanvasTexture(c);t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;return t;
-}
-var dbgEl=null;
-function debugLog(msg){
-  console.info('[px7]',msg);
-  if(!DEBUG)return;
-  if(!dbgEl){dbgEl=document.createElement('div');dbgEl.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99;font:11px/1.3 monospace;color:#0f0;background:rgba(0,0,0,.7);padding:4px 6px;pointer-events:none;max-width:90vw;white-space:pre-wrap';document.body.appendChild(dbgEl)}
-  dbgEl.textContent=msg;
-}
-
-/* fragmento común (puntos con matcap) */
-var POINT_FRAG=[
-  'uniform sampler2D uMatcap;uniform float uTime;uniform float uBright;varying vec4 vRandom;varying float vScale;',
-  'vec3 softLight(vec3 b,vec3 s){return (1.0-2.0*s)*b*b+2.0*s*b;}',
-  'vec3 overlay(vec3 b,vec3 s){return mix(2.0*b*s,1.0-2.0*(1.0-b)*(1.0-s),step(0.5,b));}',
-  'void main(){',
-  ' vec2 uv=gl_PointCoord;if(length(uv-0.5)>0.5)discard;if(vScale<0.1)discard;',
-  ' vec3 col=vec3(mix(0.0,0.2,vRandom.x));',
-  ' col=mix(col,vec3(0.6,0.45,1.0),pow(vRandom.z,100.0));',
-  ' float sp=0.5+(0.4+sin(uTime*4.0+vRandom.y*20.0))*pow(vRandom.z,10.0)*2.5;col*=sp*uBright;',
-  ' float a=sin(uTime+vRandom.z*20.0)*0.5+1.0;float ca=cos(a);float sa=sin(a);',
-  ' vec2 c=uv-0.5;c=vec2(ca*c.x-sa*c.y,sa*c.x+ca*c.y)+0.5;',
-  ' vec3 m=texture2D(uMatcap,c).rgb;',
-  ' vec3 r=mix(col,softLight(col,m),0.8);r=mix(r,overlay(r,m),0.2);',
-  ' gl_FragColor=vec4(r,1.0);}'
-].join('\n');
-var POINT_VERT_TAIL=[
-  ' vRandom=aRandom;pos*=mix(1.0,1.5,pow(aRandom.y,150.0));',
-  ' vec4 mv=modelViewMatrix*vec4(pos,1.0);',
-  ' float dist=length(mv.xyz);',
-  ' float scale=smoothstep(3.0,15.0,dist)*mix(0.5,1.0,aRandom.z);vScale=scale;',
-  ' gl_PointSize=0.04*uDPR*2.0*uSize*scale*(1000.0/max(-mv.z,0.1));',
-  ' gl_Position=projectionMatrix*mv;}'
-].join('\n');
-
-/* ======================= MOTOR ======================= */
-function runEngine(kind,onFail){
-  var THREE=window.THREE;if(!THREE)throw new Error('three.js no cargó');
-  var cvs=freshCanvas(),dead=false,cleanups=[],raf=0;
-  var W=window.innerWidth,H=window.innerHeight;
-  var DPR=Math.min(window.devicePixelRatio||1,kind==='cpu-2d'?2:(PHONE?3:2));
-  var renderer=null,gl=null,ctx2=null,impl=null;
-  function on(t,f,o){window.addEventListener(t,f,o);cleanups.push(function(){window.removeEventListener(t,f,o)})}
-
-  /* escena y cámara (también para el motor 2D, solo se usan sus matrices) */
-  var scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(30,W/H,0.1,1000);
-  var BASE=new THREE.Vector3(-1.17,0,6);camera.position.copy(BASE);camera.lookAt(0,0,0);
-  var group=new THREE.Group();scene.add(group);var D2R=Math.PI/180;
-  group.position.set(.343,.16,-1);group.rotation.set(-28.4*D2R,390*D2R,4.92*D2R);group.scale.set(5,5,6);
-
-  /* brillo: se normaliza por densidad y en celular se aclara */
-  function brightFor(count){var b=0.62*Math.pow(262144/count,.7);b=Math.min(Math.max(b,.55),2.2);return PHONE?Math.min(b*1.1,2.4):b}
-
-  var pointVertBase='uniform float uDPR;uniform float uSize;attribute vec4 aRandom;varying vec4 vRandom;varying float vScale;';
-  var matcap=null;
-
-  try{
-    if(kind==='gpu')impl=makeGPU();
-    else if(kind==='cpu-gl')impl=makeCPUGL();
-    else impl=makeCPU2D();
-  }catch(e){cleanup();throw e}
-
-  function cleanup(){
-    dead=true;if(raf)cancelAnimationFrame(raf);
-    cleanups.forEach(function(f){try{f()}catch(e){}});cleanups=[];
-    try{if(renderer){renderer.dispose();var x=gl&&gl.getExtension('WEBGL_lose_context');if(x)x.loseContext()}}catch(e){}
-  }
-
-  /* ---------- bucle común ---------- */
-  var last=performance.now(),time=0,frames=0,startT=last,checked=0,passed=false,acc=0,govDone=/[?&](n|engine)=/.test(QS);
-  var gaze=new THREE.Vector3().copy(BASE),curScale=1,tg={x:.343,y:.16,s:1},lastSplat=0,errs=0;
-  var m3a=new THREE.Matrix3(),m3b=new THREE.Matrix3(),m4=new THREE.Matrix4(),qInv=new THREE.Quaternion(),pv=new THREE.Matrix4();
-  function onResize(){
-    W=window.innerWidth;H=window.innerHeight;camera.aspect=W/H;camera.updateProjectionMatrix();
-    if(impl.resize)impl.resize();layoutDirty=true;
-  }
-  on('resize',onResize);on('orientationchange',function(){setTimeout(onResize,250)});
-  if(window.visualViewport){window.visualViewport.addEventListener('resize',onResize);cleanups.push(function(){window.visualViewport.removeEventListener('resize',onResize)})}
-  if(window.ResizeObserver){var ro=new ResizeObserver(function(){layoutDirty=true});ro.observe(sheet);cleanups.push(function(){ro.disconnect()})}
-  var onCompact=function(){layoutDirty=true};
-  if(compactMQ.addEventListener)compactMQ.addEventListener('change',onCompact);else if(compactMQ.addListener)compactMQ.addListener(onCompact);
-  cleanups.push(function(){if(compactMQ.removeEventListener)compactMQ.removeEventListener('change',onCompact);else if(compactMQ.removeListener)compactMQ.removeListener(onCompact)});
-
-  function frame(now){
-    if(dead)return;
-    raf=requestAnimationFrame(frame);
-    try{
-      var dtRaw=(now-last)/1000;last=now;
-      var dt=Math.min(Math.max(dtRaw,1/240),1/20),HZ=dt*60;time+=dt;
-
-      if(!reduceMotion&&now-Input.last>3500){          // piloto automático cuando nadie toca la pantalla
-        var gx=W*(.5+.3*Math.sin(time*.55)),gy=H*(.42+.22*Math.sin(time*.83+1.2));
-        if(!Input.ghost){Input.px=gx;Input.py=gy}
-        Input.ghost=true;Input.x=gx;Input.y=gy;
-      }
-      var dx=Input.x-Input.px,dy=Input.y-Input.py,len=Math.sqrt(dx*dx+dy*dy),sp=null;
-      if(len>.01){
-        var radius=cmap(len,0,5,0,60)*.6*(IS_MOBILE?.8:1),mult=cmap(len,0,15,0,10);
-        var cur=[Input.x/W,1-Input.y/H],prev=[Input.px/W,1-Input.py/H];
-        sp={a:(now-lastSplat>50)?cur:prev,b:cur,vx:dx*mult,vy:-dy*mult,r:Math.max(radius/200*.42,.006),aspect:W/H};
-        lastSplat=now;
-      }
-      Input.px=Input.x;Input.py=Input.y;
-
-      var mx=Input.x/W*2-1,my=Input.y/H*2-1;
-      gaze.set(BASE.x-mx,BASE.y+my*2,BASE.z);
-      camera.position.lerp(gaze,1-Math.pow(.95,HZ));camera.lookAt(0,0,0);
-
-      if(layoutDirty){tg=layoutTarget(W,H);layoutDirty=false}
-      var kk=1-Math.pow(.9,HZ);
-      group.position.x+=(tg.x-group.position.x)*kk;group.position.y+=(tg.y-group.position.y)*kk;group.position.z=-1;
-      curScale+=(tg.s-curScale)*kk;group.scale.set(5*curScale,5*curScale,6*curScale);
-      camera.updateMatrixWorld();group.updateMatrixWorld(true);
-      pv.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(group.matrixWorld);
-      m3a.setFromMatrix4(camera.matrixWorld);qInv.copy(group.quaternion).invert();m4.makeRotationFromQuaternion(qInv);m3b.setFromMatrix4(m4);
-      m3b.multiply(m3a);                                 // flujo pantalla -> espacio del objeto
-
-      impl.update(dt,HZ,time,sp,pv,m3b);
-      impl.draw(time);
-
-      frames++;
-      /* validación: los motores WebGL deben dibujar algo visible; si no, se cambia de motor */
-      if(impl.lit&&!passed){
-        var el=(now-startT)/1000;
-        if((checked===0&&el>1.4&&frames>8)||(checked===1&&el>3.2)||(checked===2&&el>5.5)){
-          var nlit=impl.lit();checked++;
-          if(nlit>=40){passed=true;debugLog('motor: '+kind+' ✓ ('+nlit+' px)')}
-          else if(checked>=3){cleanup();onFail('imagen vacía ('+nlit+' px)');return}
-        }
-      }
-      if(!govDone&&frames>40&&impl.govern){acc+=dtRaw;if(frames===160){govDone=true;impl.govern(acc/120)}}
-      if(DEBUG&&frames%30===0&&passed)debugLog('motor: '+kind+' ✓ '+Math.round(1/Math.max(dtRaw,.001))+' fps  n='+(impl.count?impl.count():'-')+'  dpr='+DPR);
-      errs=0;
-    }catch(e){
-      console.warn('[px7] error en',kind,e);
-      if(++errs>=3){cleanup();onFail('excepción: '+(e&&e.message))}
-    }
-  }
-  raf=requestAnimationFrame(function(t){last=t;startT=t;raf=requestAnimationFrame(frame)});
-  return {stop:cleanup};
-
-  /* ====================== MOTOR 1: GPU ====================== */
-  function makeGPU(){
-    renderer=new THREE.WebGLRenderer({canvas:cvs,antialias:false,alpha:false,powerPreference:'high-performance',stencil:false});
-    if(!renderer.capabilities.isWebGL2)throw new Error('WebGL2 requerido');
-    gl=renderer.getContext();
-    var extF=gl.getExtension('EXT_color_buffer_float'),extH=gl.getExtension('EXT_color_buffer_half_float');
-    if(!extF&&!extH)throw new Error('sin render targets float');
-    var posType=extF?THREE.FloatType:THREE.HalfFloatType,motionMul=extF?1:3;
-    renderer.setPixelRatio(DPR);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,1);
-    var lost=function(e){e.preventDefault();if(!dead){cleanup();onFail('contexto WebGL perdido')}};
-    cvs.addEventListener('webglcontextlost',lost);
-
-    var quadScene=new THREE.Scene(),ortho=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
-    var quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),null);quad.frustumCulled=false;quadScene.add(quad);
-    function pass(mat,target){quad.material=mat;renderer.setRenderTarget(target||null);renderer.render(quadScene,ortho)}
-    var VERT='varying vec2 vUv;varying vec2 vL;varying vec2 vR;varying vec2 vT;varying vec2 vB;uniform vec2 uTexel;'+
-      'void main(){vUv=uv;vL=uv-vec2(uTexel.x,0.);vR=uv+vec2(uTexel.x,0.);vT=uv+vec2(0.,uTexel.y);vB=uv-vec2(0.,uTexel.y);gl_Position=vec4(position.xy,0.,1.);}';
-    function fmat(frag,uniforms){
-      uniforms=uniforms||{};if(!uniforms.uTexel)uniforms.uTexel={value:new THREE.Vector2(1,1)};
-      return new THREE.ShaderMaterial({vertexShader:VERT,fragmentShader:'precision highp float;varying vec2 vUv;varying vec2 vL;varying vec2 vR;varying vec2 vT;varying vec2 vB;'+frag,uniforms:uniforms,depthTest:false,depthWrite:false,blending:THREE.NoBlending});
-    }
-    function mkRT(w,h,type,filter){return new THREE.WebGLRenderTarget(w,h,{type:type,format:THREE.RGBAFormat,minFilter:filter,magFilter:filter,wrapS:THREE.ClampToEdgeWrapping,wrapT:THREE.ClampToEdgeWrapping,depthBuffer:false,stencilBuffer:false})}
-    function DRT(w,h,type,filter){this.a=mkRT(w,h,type,filter);this.b=mkRT(w,h,type,filter);this.texel=new THREE.Vector2(1/w,1/h)}
-    DRT.prototype.read=function(){return this.a.texture};DRT.prototype.swap=function(){var t=this.a;this.a=this.b;this.b=t};
-
-    var SIM=256,DYE=512,fHalf=THREE.HalfFloatType,LIN=THREE.LinearFilter,NEAR=THREE.NearestFilter;
-    var vel=new DRT(SIM,SIM,fHalf,LIN),den=new DRT(DYE,DYE,fHalf,LIN),prs=new DRT(SIM,SIM,fHalf,NEAR),div=mkRT(SIM,SIM,fHalf,NEAR),crl=mkRT(SIM,SIM,fHalf,NEAR);
-    var T2=function(x,y){return new THREE.Vector2(x,y)};
-    var mCurl=fmat('uniform sampler2D uVelocity;void main(){float L=texture2D(uVelocity,vL).y;float R=texture2D(uVelocity,vR).y;float T=texture2D(uVelocity,vT).x;float B=texture2D(uVelocity,vB).x;gl_FragColor=vec4(0.5*(R-L-T+B),0.,0.,1.);}',{uVelocity:{value:null},uTexel:{value:vel.texel}});
-    var mVort=fmat('uniform sampler2D uVelocity;uniform sampler2D uCurl;uniform float curl;uniform float dt;void main(){float L=texture2D(uCurl,vL).x;float R=texture2D(uCurl,vR).x;float T=texture2D(uCurl,vT).x;float B=texture2D(uCurl,vB).x;float C=texture2D(uCurl,vUv).x;vec2 f=0.5*vec2(abs(T)-abs(B),abs(R)-abs(L));f/=length(f)+0.0001;f*=curl*C;f.y*=-1.;vec2 v=texture2D(uVelocity,vUv).xy+f*dt;v=clamp(v,vec2(-1000.),vec2(1000.));gl_FragColor=vec4(v,0.,1.);}',{uVelocity:{value:null},uCurl:{value:null},curl:{value:30},dt:{value:1/60},uTexel:{value:vel.texel}});
-    var mDiv=fmat('uniform sampler2D uVelocity;void main(){float L=texture2D(uVelocity,vL).x;float R=texture2D(uVelocity,vR).x;float T=texture2D(uVelocity,vT).y;float B=texture2D(uVelocity,vB).y;vec2 C=texture2D(uVelocity,vUv).xy;if(vL.x<0.)L=-C.x;if(vR.x>1.)R=-C.x;if(vT.y>1.)T=-C.y;if(vB.y<0.)B=-C.y;gl_FragColor=vec4(0.5*(R-L+T-B),0.,0.,1.);}',{uVelocity:{value:null},uTexel:{value:vel.texel}});
-    var mClear=fmat('uniform sampler2D uTexture;uniform float value;void main(){gl_FragColor=value*texture2D(uTexture,vUv);}',{uTexture:{value:null},value:{value:.95},uTexel:{value:vel.texel}});
-    var mPress=fmat('uniform sampler2D uPressure;uniform sampler2D uDivergence;void main(){float L=texture2D(uPressure,vL).x;float R=texture2D(uPressure,vR).x;float T=texture2D(uPressure,vT).x;float B=texture2D(uPressure,vB).x;float d=texture2D(uDivergence,vUv).x;gl_FragColor=vec4((L+R+B+T-d)*0.25,0.,0.,1.);}',{uPressure:{value:null},uDivergence:{value:null},uTexel:{value:vel.texel}});
-    var mGrad=fmat('uniform sampler2D uPressure;uniform sampler2D uVelocity;void main(){float L=texture2D(uPressure,vL).x;float R=texture2D(uPressure,vR).x;float T=texture2D(uPressure,vT).x;float B=texture2D(uPressure,vB).x;vec2 v=texture2D(uVelocity,vUv).xy;v-=vec2(R-L,T-B);gl_FragColor=vec4(v,0.,1.);}',{uPressure:{value:null},uVelocity:{value:null},uTexel:{value:vel.texel}});
-    var mAdv=fmat('uniform sampler2D uVelocity;uniform sampler2D uSource;uniform vec2 uVelTexel;uniform float dt;uniform float dissipation;void main(){vec2 coord=vUv-dt*texture2D(uVelocity,vUv).xy*uVelTexel;gl_FragColor=dissipation*texture2D(uSource,coord);}',{uVelocity:{value:null},uSource:{value:null},uVelTexel:{value:vel.texel},dt:{value:1/60},dissipation:{value:.98},uTexel:{value:vel.texel}});
-    var mSplat=fmat('uniform sampler2D uTarget;uniform vec2 uA;uniform vec2 uB;uniform float uAspect;uniform float uRadius;uniform vec3 uColor;void main(){vec2 pa=(vUv-uA)*vec2(uAspect,1.);vec2 ba=(uB-uA)*vec2(uAspect,1.);float h=clamp(dot(pa,ba)/max(dot(ba,ba),1e-8),0.,1.);vec2 d=pa-ba*h;float g=exp(-dot(d,d)/(uRadius*uRadius));gl_FragColor=vec4(texture2D(uTarget,vUv).xyz+g*uColor,1.);}',{uTarget:{value:null},uA:{value:T2(.5,.5)},uB:{value:T2(.5,.5)},uAspect:{value:1},uRadius:{value:.05},uColor:{value:new THREE.Vector3()}});
-    var cfg={velDiss:.98,denDiss:.97,prsDiss:.95,iters:5,curl:30};
-    function splat(target,a,b,aspect,radius,r,g,bl){
-      var u=mSplat.uniforms;u.uTarget.value=target.read();u.uA.value.set(a[0],a[1]);u.uB.value.set(b[0],b[1]);u.uAspect.value=aspect;u.uRadius.value=radius;u.uColor.value.set(r,g,bl);u.uTexel.value=target.texel;
-      pass(mSplat,target.b);target.swap();
-    }
-    function fluidStep(dt,HZ){
-      var u;
-      mCurl.uniforms.uVelocity.value=vel.read();pass(mCurl,crl);
-      u=mVort.uniforms;u.uVelocity.value=vel.read();u.uCurl.value=crl.texture;u.curl.value=cfg.curl;u.dt.value=dt;pass(mVort,vel.b);vel.swap();
-      mDiv.uniforms.uVelocity.value=vel.read();pass(mDiv,div);
-      mClear.uniforms.uTexture.value=prs.read();mClear.uniforms.value.value=Math.pow(cfg.prsDiss,HZ);pass(mClear,prs.b);prs.swap();
-      for(var i=0;i<cfg.iters;i++){mPress.uniforms.uPressure.value=prs.read();mPress.uniforms.uDivergence.value=div.texture;pass(mPress,prs.b);prs.swap()}
-      mGrad.uniforms.uPressure.value=prs.read();mGrad.uniforms.uVelocity.value=vel.read();pass(mGrad,vel.b);vel.swap();
-      u=mAdv.uniforms;u.uVelocity.value=vel.read();u.uSource.value=vel.read();u.uVelTexel.value=vel.texel;u.uTexel.value=vel.texel;u.dt.value=dt;u.dissipation.value=Math.pow(cfg.velDiss,HZ);pass(mAdv,vel.b);vel.swap();
-      u.uVelocity.value=vel.read();u.uSource.value=den.read();u.uTexel.value=den.texel;u.dissipation.value=Math.pow(cfg.denDiss,HZ);pass(mAdv,den.b);den.swap();
-    }
-    var SIM_FRAG=[
-    'uniform sampler2D uPos;uniform sampler2D uOrigin;uniform sampler2D uVel;uniform sampler2D uDen;',
-    'uniform float uTime;uniform float uHZ;uniform float uMotion;uniform float uPush;',
-    'uniform mat4 uProj;uniform mat4 uModel;uniform mat3 uFlow;',
-    'vec3 gradS(vec3 p,vec3 k,float ph){return cos(dot(k,p)+ph)*k;}',
-    'vec3 curlNoise(vec3 p){p*=4.0;',
-    ' vec3 g1=gradS(p,vec3(7.3,-4.1,5.2),1.3)+0.7*gradS(p,vec3(-3.9,8.7,2.4),4.1)+0.5*gradS(p,vec3(4.4,3.3,-9.1),2.2);',
-    ' vec3 g2=gradS(p,vec3(-6.1,5.5,3.7),0.4)+0.7*gradS(p,vec3(2.8,-7.9,6.3),5.0)+0.5*gradS(p,vec3(9.2,2.1,4.6),3.3);',
-    ' vec3 g3=gradS(p,vec3(5.1,6.6,-4.8),2.9)+0.7*gradS(p,vec3(-8.3,-2.7,5.9),0.9)+0.5*gradS(p,vec3(3.2,-6.2,-7.4),4.7);',
-    ' return normalize(vec3(g3.y-g2.z,g1.z-g3.x,g2.x-g1.y)+1e-6);}',
-    'float sdfShape(vec3 p){',
-    ' float rr=length(p);if(rr>0.8)return rr-0.7;',
-    ' float th=atan(p.y,p.x);float rad=length(p.xy);',
-    ' float zc=0.09*sin(th+0.8)+0.03*sin(2.0*th-0.6);',
-    ' vec2 q=vec2(rad-0.2,p.z-zc);',
-    ' float a=1.5*th+0.6;float ca=cos(a);float sa=sin(a);',
-    ' q=vec2(ca*q.x+sa*q.y,-sa*q.x+ca*q.y);q.y*=1.55;',
-    ' float r=0.07+0.03*sin(2.0*th+0.5)+0.012*sin(5.0*th+2.0);',
-    ' return (length(q)-r)*0.7;}',
-    'vec3 sdfNormal(vec3 p){vec2 e=vec2(0.001,0.0);',
-    ' return normalize(vec3(sdfShape(p+e.xyy)-sdfShape(p-e.xyy),sdfShape(p+e.yxy)-sdfShape(p-e.yxy),sdfShape(p+e.yyx)-sdfShape(p-e.yyx))+1e-9);}',
-    'void main(){',
-    ' vec3 pos=texture2D(uPos,vUv).xyz;vec3 org=texture2D(uOrigin,vUv).xyz;float HZ=uHZ*uMotion;',
-    ' if(length(pos)>0.7)pos/=2.0;',
-    ' pos+=curlNoise(pos*0.1+uTime*0.05)*1.0*0.0002*HZ;',
-    ' vec3 g=sdfNormal(pos);float s=sdfShape(pos);',
-    ' pos+=cross(normalize(pos+1e-6),g)*0.0005*HZ;',
-    ' pos+=-g*s*0.5;',
-    ' pos+=(org-pos)*0.0002*HZ;',
-    ' vec4 clip=uProj*uModel*vec4(pos,1.0);',
-    ' if(clip.w>0.0){vec2 suv=clip.xy/clip.w*0.5+0.5;',
-    '  if(suv.x>0.0&&suv.x<1.0&&suv.y>0.0&&suv.y<1.0){',
-    '   vec3 flow=uFlow*vec3(texture2D(uVel,suv).xy,0.0);float d=min(texture2D(uDen,suv).r,1.0);',
-    '   pos+=flow*0.0001*uHZ*uPush*d;}}',
-    ' gl_FragColor=vec4(pos,1.0);}'
-    ].join('\n');
-    var mSim=fmat(SIM_FRAG,{uPos:{value:null},uOrigin:{value:null},uVel:{value:null},uDen:{value:null},uTime:{value:0},uHZ:{value:1},uMotion:{value:motionMul},uPush:{value:1.6},uProj:{value:new THREE.Matrix4()},uModel:{value:new THREE.Matrix4()},uFlow:{value:new THREE.Matrix3()}});
-    var mCopy=fmat('uniform sampler2D uTex;void main(){gl_FragColor=texture2D(uTex,vUv);}',{uTex:{value:null}});
-
-    matcap=makeMatcap(THREE);
-    var pointMat=new THREE.ShaderMaterial({
-      uniforms:{uPositions:{value:null},uMatcap:{value:matcap},uTime:{value:0},uDPR:{value:DPR},uSize:{value:PHONE?1.12:1},uBright:{value:1}},
-      vertexShader:'uniform sampler2D uPositions;'+pointVertBase+'void main(){vec3 pos=texture2D(uPositions,position.xy).xyz;\n'+POINT_VERT_TAIL,
-      fragmentShader:POINT_FRAG,transparent:true,blending:THREE.AdditiveBlending,depthTest:true,depthWrite:false
-    });
-    var N=0,simRT=null,originTex=null,points=null;
-    function setup(n){
-      if(simRT){simRT.a.dispose();simRT.b.dispose();originTex.dispose();group.remove(points);points.geometry.dispose()}
-      N=n;simRT={a:mkRT(n,n,posType,NEAR),b:mkRT(n,n,posType,NEAR)};
-      var data=new Float32Array(n*n*4),i;
-      for(i=0;i<n*n;i++){data[i*4]=Math.random()*2-1;data[i*4+1]=Math.random()*2-1;data[i*4+2]=Math.random()*2-1;data[i*4+3]=1}
-      originTex=new THREE.DataTexture(data,n,n,THREE.RGBAFormat,THREE.FloatType);originTex.minFilter=originTex.magFilter=NEAR;originTex.needsUpdate=true;
-      mCopy.uniforms.uTex.value=originTex;pass(mCopy,simRT.a);
-      var count=n*n,p=new Float32Array(count*3),r=new Float32Array(count*4);
-      for(i=0;i<count;i++){p[i*3]=((i%n)+.5)/n;p[i*3+1]=(Math.floor(i/n)+.5)/n;r[i*4]=Math.random();r[i*4+1]=Math.random();r[i*4+2]=Math.random();r[i*4+3]=Math.random()}
-      var geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(p,3));geo.setAttribute('aRandom',new THREE.BufferAttribute(r,4));
-      points=new THREE.Points(geo,pointMat);points.frustumCulled=false;group.add(points);
-      pointMat.uniforms.uBright.value=brightFor(n*n);
-      pointMat.uniforms.uSize.value=PHONE?(n>=384?.8:1.12):1;
-    }
-    var qn=/[?&]n=(\d+)/.exec(QS);
-    setup(qn?parseInt(qn[1],10):(PHONE?384:(COARSE?256:512)));
-
-    return {
-      update:function(dt,HZ,t,sp,pvm,fm){
-        if(sp){splat(vel,sp.a,sp.b,sp.aspect,sp.r,sp.vx,sp.vy,1);splat(den,sp.a,sp.b,sp.aspect,sp.r,1,1,1)}
-        fluidStep(dt,HZ);
-        var u=mSim.uniforms;u.uPos.value=simRT.a.texture;u.uOrigin.value=originTex;u.uVel.value=vel.read();u.uDen.value=den.read();
-        u.uTime.value=t;u.uHZ.value=HZ;u.uProj.value.copy(camera.projectionMatrix).multiply(camera.matrixWorldInverse);u.uModel.value.copy(group.matrixWorld);u.uFlow.value.copy(fm);
-        pass(mSim,simRT.b);var s=simRT.a;simRT.a=simRT.b;simRT.b=s;
-      },
-      draw:function(t){
-        pointMat.uniforms.uPositions.value=simRT.a.texture;pointMat.uniforms.uTime.value=t%(200*Math.PI);
-        renderer.setRenderTarget(null);renderer.render(scene,camera);
-      },
-      resize:function(){renderer.setPixelRatio(DPR);renderer.setSize(W,H,false)},
-      lit:function(){return litPixels(gl)},
-      count:function(){return N},
-      govern:function(avg){if(avg>.034&&N>=384)setup(256);else if(avg>.045&&N>=256&&N<384)setup(128)}
-    };
-  }
-
-  /* ====================== MOTOR 2: CPU + WebGL ====================== */
-  function makeCPUGL(){
-    renderer=new THREE.WebGLRenderer({canvas:cvs,antialias:false,alpha:false,powerPreference:'high-performance',stencil:false});
-    gl=renderer.getContext();renderer.setPixelRatio(DPR);renderer.setSize(W,H,false);renderer.setClearColor(0x000000,1);
-    var lost=function(e){e.preventDefault();if(!dead){cleanup();onFail('contexto WebGL perdido')}};
-    cvs.addEventListener('webglcontextlost',lost);
-    var n=PHONE?20000:26000,sim=new CpuSim(n),per=n/6|0;
-    matcap=makeMatcap(THREE);
-    var geo=new THREE.BufferGeometry(),pa=new THREE.BufferAttribute(sim.pos,3);pa.setUsage(THREE.DynamicDrawUsage);
-    geo.setAttribute('position',pa);geo.setAttribute('aRandom',new THREE.BufferAttribute(sim.rnd,4));
-    var mat=new THREE.ShaderMaterial({
-      uniforms:{uMatcap:{value:matcap},uTime:{value:0},uDPR:{value:DPR},uSize:{value:PHONE?1.25:1.1},uBright:{value:brightFor(n)*(PHONE?.85:.6)}},
-      vertexShader:pointVertBase+'void main(){vec3 pos=position;\n'+POINT_VERT_TAIL,
-      fragmentShader:POINT_FRAG,transparent:true,blending:THREE.AdditiveBlending,depthTest:true,depthWrite:false
-    });
-    var pts=new THREE.Points(geo,mat);pts.frustumCulled=false;group.add(pts);
-    var nAct=n;
-    return {
-      update:function(dt,HZ,t,sp,pvm,fm){
-        sim.decay(HZ);if(sp)sim.splat(sp.a,sp.b,sp.aspect,sp.r*1.0,sp.vx,sp.vy);
-        sim.step(Math.min(per,nAct),t,HZ,pvm.elements,fm.elements,1.6);pa.needsUpdate=true;
-      },
-      draw:function(t){mat.uniforms.uTime.value=t%(200*Math.PI);renderer.setRenderTarget(null);renderer.render(scene,camera)},
-      resize:function(){renderer.setPixelRatio(DPR);renderer.setSize(W,H,false)},
-      lit:function(){return litPixels(gl)},
-      count:function(){return nAct},
-      govern:function(avg){if(avg>.03){nAct=Math.max(4000,(nAct*.55)|0);sim.nAct=nAct;sim.cur=0;geo.setDrawRange(0,nAct);mat.uniforms.uBright.value=brightFor(nAct)*(PHONE?.85:.6)}}
-    };
-  }
-
-  /* ====================== MOTOR 3: CPU + Canvas 2D ====================== */
-  function makeCPU2D(){
-    ctx2=cvs.getContext('2d',{alpha:false});if(!ctx2)throw new Error('sin Canvas 2D');
-    var n=PHONE?6500:9000,sim=new CpuSim(n),per=n/4|0,nAct=n,i;
-    var order=new Uint32Array(n),bucket=new Uint8Array(n),cnt=[0,0,0,0,0,0],bs=[0,0,0,0,0,0];
-    for(i=0;i<n;i++){
-      var rx=sim.rnd[i*4],rz=sim.rnd[i*4+2],b;
-      if(Math.pow(rz,100)>0.3)b=4;else if(rz>0.8)b=3;else b=rx<.33?0:(rx<.66?1:2);
-      bucket[i]=b;cnt[b]++;
-    }
-    for(i=1;i<6;i++)bs[i]=bs[i-1]+cnt[i-1];
-    var fill=bs.slice();for(i=0;i<n;i++)order[fill[bucket[i]]++]=i;
-    var base=PHONE?1.35:1.0,styles=['rgba(255,255,255,'+(.10*base)+')','rgba(255,255,255,'+(.17*base)+')','rgba(255,255,255,'+(.27*base)+')','rgba(255,255,255,'+(.6*base)+')','rgba(160,125,255,'+(.9)+')'];
-    var vm=new THREE.Matrix4();
-    function sizeCanvas(){cvs.width=Math.round(W*DPR);cvs.height=Math.round(H*DPR)}
-    sizeCanvas();
-    function smooth(a,b,x){var t=Math.min(Math.max((x-a)/(b-a),0),1);return t*t*(3-2*t)}
-    return {
-      update:function(dt,HZ,t,sp,pvm,fm){
-        sim.decay(HZ);if(sp)sim.splat(sp.a,sp.b,sp.aspect,sp.r,sp.vx,sp.vy);
-        sim.step(Math.min(per,nAct),t,HZ,pvm.elements,fm.elements,1.6);
-      },
-      draw:function(t){
-        var c=ctx2,w=cvs.width,h=cvs.height,P=sim.pos,R=sim.rnd,pvE=null;
-        c.globalCompositeOperation='source-over';c.fillStyle='#000';c.fillRect(0,0,w,h);
-        c.globalCompositeOperation='lighter';
-        vm.multiplyMatrices(camera.matrixWorldInverse,group.matrixWorld);var m=vm.elements,pj=camera.projectionMatrix.elements;
-        var cur=-1,k,j,x,y,z,vx,vy,vz,cw,sx,sy,dist,sc,s,rz;
-        for(k=0;k<n;k++){
-          j=order[k];if(j>=nAct)continue;
-          if(bucket[j]!==cur){cur=bucket[j];c.fillStyle=styles[cur]}
-          x=P[j*3];y=P[j*3+1];z=P[j*3+2];
-          if(R[j*4+1]>0.9){var f=1+.5*Math.pow(R[j*4+1],150);x*=f;y*=f;z*=f}
-          vx=m[0]*x+m[4]*y+m[8]*z+m[12];vy=m[1]*x+m[5]*y+m[9]*z+m[13];vz=m[2]*x+m[6]*y+m[10]*z+m[14];
-          if(vz>-.1)continue;
-          dist=Math.sqrt(vx*vx+vy*vy+vz*vz);rz=R[j*4+2];
-          sc=smooth(3,15,dist)*(.5+.5*rz);if(sc<0.1)continue;
-          cw=-vz;sx=(pj[0]*vx/cw*.5+.5)*w;sy=(1-(pj[5]*vy/cw*.5+.5))*h;
-          s=Math.max(0.04*2*DPR*sc*(1000/cw)*(PHONE?1.12:1),1.4*DPR)*.8;
-          c.fillRect(sx-s/2,sy-s/2,s,s);
-        }
-      },
-      resize:function(){sizeCanvas()},
-      count:function(){return nAct},
-      govern:function(avg){if(avg>.03){nAct=Math.max(2500,(nAct*.6)|0);sim.nAct=nAct;sim.cur=0}}
-    };
-  }
-}
-
-/* cuenta píxeles encendidos del frame actual (muestreo) para validar que el WebGL sí dibuja */
-function litPixels(gl){
-  var w=gl.drawingBufferWidth,h=gl.drawingBufferHeight,buf=new Uint8Array(w*h*4),n=0,i;
-  gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,buf);
-  for(i=0;i<buf.length;i+=16){if(buf[i]+buf[i+1]+buf[i+2]>90)n++}
-  return n;
-}
-
-/* ---------- arranque con cascada de motores ---------- */
-var forced=/[?&]engine=(gpu|cpu-gl|cpu-2d)/.exec(QS);
-var ORDER=forced?[forced[1]]:['gpu','cpu-gl','cpu-2d'];
-var USE_ORB=!/[?&](particles|engine)/.test(QS)&&('noModule' in HTMLScriptElement.prototype);
-function boot(i){
-  if(i>=ORDER.length){
-    debugLog('sin motor disponible: fondo estático');
-    document.documentElement.classList.add('no-gl');
-    var c=document.getElementById('bg');if(c)c.style.display='none';
-    return;
-  }
-  var kind=ORDER[i];
-  try{
-    runEngine(kind,function(reason){console.warn('[px7] motor',kind,'descartado:',reason);boot(i+1)});
-    debugLog('iniciando motor: '+kind);
-  }catch(e){
-    console.warn('[px7] motor',kind,'no disponible:',e&&e.message);
-    boot(i+1);
-  }
-}
-/* El planeta de cristal (orb.js) es el fondo principal; las partículas quedan de respaldo */
-window.__px7Fallback=function(force){
-  if(window.__px7Fell||(window.__orbOK&&!force))return;
-  window.__px7Fell=true;debugLog('respaldo: partículas');loadOld(function(){boot(0);if(window.__px7Reveal)window.__px7Reveal()});
-};
-function loadOld(cb){
-  if(window.THREE)return cb();
-  var s=document.createElement('script');s.src='vendor/three.min.js';
-  s.onload=cb;s.onerror=function(){var c=document.getElementById('bg');if(c)c.style.display='none'};
-  document.head.appendChild(s);
-}
-if(USE_ORB){setTimeout(function(){window.__px7Fallback()},11000)}
-else loadOld(function(){boot(0);if(window.__px7Reveal)window.__px7Reveal()});
-})();
-</script>
-<script type="module" src="orb.js"></script>
+<script>window.PX7_DATA=[{"n": "01", "code": "ENVIOS AYORA", "name": "Envíos Ayora Fénix", "k": "Sistema QR + WhatsApp", "url": "https://enviosayorafenix.com", "tags": ["Sistemas", "Web"], "desc": "Sistema de captura por QR y seguimiento de envíos con avisos automáticos por WhatsApp para un negocio de reconexión y paquetería."}, {"n": "02", "code": "PADEL LIFE", "name": "Pádel Life", "k": "Ranking por parejas", "url": "https://ranking.padellife.mx", "tags": ["Sistemas", "Web"], "desc": "Ranking en línea por parejas para un club de pádel, con posiciones siempre actualizadas."}, {"n": "03", "code": "CREATIVE ART", "name": "Creative Art Video", "k": "Sitio de videografía", "url": "https://creartive-art-video.vercel.app", "tags": ["Web"], "desc": "Sitio web para una marca de videografía, con su portafolio audiovisual."}, {"n": "04", "code": "MKDEPORTE", "name": "MKDeporte", "k": "Landing ropa deportiva", "url": "https://mk-deporte.vercel.app", "tags": ["Landing"], "desc": "Landing de ropa deportiva para mujer, pensada para verse perfecta en el celular."}, {"n": "05", "code": "MPM PEPTIDOS", "name": "Mundo Péptidos México", "k": "Sitio web comercial", "url": "https://www.mundopeptidosmexico.com.mx", "tags": ["Web"], "desc": "Sitio web comercial de dos páginas para una marca de venta de péptidos en México."}, {"n": "06", "code": "PEPTARA LABS", "name": "Peptara Labs", "k": "Landing institucional", "url": "https://peptaralabs.mx", "tags": ["Landing"], "desc": "Landing institucional para mayoristas y distribuidores, con contacto por WhatsApp."}, {"n": "07", "code": "QUANTIUM", "name": "Quantium Global", "k": "Inteligencia de mercado", "url": "https://quantium-global-4tcu.vercel.app", "tags": ["Datos", "Web"], "desc": "Plataforma de inteligencia de mercado con flujo de opciones y análisis de datos financieros."}, {"n": "08", "code": "QUANTIUM SEC", "name": "Quantium Security", "k": "Antipiratería para cursos en video", "url": "https://quantium-six.vercel.app", "tags": ["Datos", "Web"], "desc": "Protección antipiratería para cursos en video, pensada para plataformas educativas."}, {"n": "09", "code": "PANEL SYSTEM", "name": "Panel System", "k": "Panel de gestión", "url": "https://panel-system.vercel.app", "tags": ["Paneles", "Sistemas"], "desc": "Panel de gestión para administrar la operación de un negocio desde un solo lugar."}, {"n": "10", "code": "FH CLEANING", "name": "FH Cleaning Service", "k": "Sitio de servicios · EE. UU.", "url": "https://fh-cleaning-service.vercel.app", "tags": ["Web"], "desc": "Sitio de servicios de limpieza para el mercado de Estados Unidos."}, {"n": "11", "code": "VISOR 3D", "name": "Visor 3D Puranova", "k": "Visor 3D interactivo", "url": "https://visor3d.puranova.com.mx", "tags": ["3D", "Web"], "desc": "Visor 3D interactivo que se explora directamente en el navegador."}, {"n": "12", "code": "PURANOVA", "name": "Puranova", "k": "Sitio corporativo", "url": "https://www.puranova.com.mx", "tags": ["Web"], "desc": "Sitio corporativo de la empresa Puranova."}, {"n": "13", "code": "ITZLI", "name": "Itzli Platform", "k": "Alertas sísmicas · PWA", "url": "https://itzli-platform.vercel.app", "tags": ["PWA", "Sistemas"], "desc": "Aplicación web instalable con alertas sísmicas y de emergencia en tiempo real para Ecatepec."}, {"n": "14", "code": "C-ARIME", "name": "C-Arime", "k": "Invitación digital XV años", "url": "https://c-arime.vercel.app", "tags": ["Landing"], "desc": "Invitación digital para XV años con los detalles del evento."}, {"n": "15", "code": "TEXTOPDF PRO", "name": "TextoPDF Pro", "k": "Editor de texto a PDF", "url": "https://text-pdf-swart.vercel.app", "tags": ["Herramientas"], "desc": "Herramienta para escribir texto y convertirlo a PDF directamente en el navegador."}, {"n": "16", "code": "STAR CLEAN", "name": "Star Clean", "k": "Sitio · lavado a domicilio", "url": "https://star-clean.vercel.app", "tags": ["Web"], "desc": "Sitio para un servicio de lavado a domicilio."}, {"n": "17", "code": "FAIIRYZ.MIND", "name": "Faiiryz.Mind", "k": "Cerebro digital · red neuronal", "url": "https://red-neuronal-coral.vercel.app", "tags": ["IA", "Herramientas"], "desc": "Cerebro digital en forma de red neuronal interactiva."}, {"n": "18", "code": "BUROCRACIA", "name": "Traductor de Burocracia", "k": "Documentos oficiales MX", "url": "https://traductor-burocracia.vercel.app", "tags": ["IA", "Herramientas"], "desc": "Herramienta con IA que explica en lenguaje claro los documentos oficiales de México."}, {"n": "19", "code": "LEGACY LENS", "name": "Legacy Lens", "k": "Análisis de código legacy", "url": "https://legacy-lens-pi.vercel.app", "tags": ["IA", "Herramientas"], "desc": "Herramienta con IA para entender y analizar código legacy."}, {"n": "20", "code": "DINAMETRA", "name": "Dinametra Dashboard", "k": "Panel de control", "url": "https://dashboard-dinametra-pavon.vercel.app", "tags": ["Paneles", "Datos"], "desc": "Panel de control con indicadores y datos del negocio en un solo tablero."}, {"n": "21", "code": "CLUB MACHTIA", "name": "Club Machtia", "k": "Plataforma educativa", "url": "https://www.machtiaeducacion.com", "tags": ["Sistemas", "Web"], "desc": "Plataforma educativa en línea para el club Machtia."}];</script>
+<script src="vendor/three.min.js"></script>
+<script src="gallery.js"></script>
 </body>
 </html>
