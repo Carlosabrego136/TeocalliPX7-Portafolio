@@ -61,17 +61,17 @@
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}#splash .sp-ring,#splash .sp-pyr{stroke-dashoffset:0}#splash .sp-fill,#splash .sp-name span,#splash .sp-bar,#splash .sp-glow{opacity:1;transform:none}#splash .sp-bar i{display:none}#splash{transition-duration:.3s}}
 @font-face{font-family:"JetBrains Mono";font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
-:root{--txt:#e7e4ee;--mute:rgba(231,228,238,.56);--base:#0f0e14;--acc:#aa88ff;--ui:max(12px,.95vw)}
+:root{--txt:#e7e4ee;--mute:rgba(231,228,238,.56);--base:#0f0e14;--acc:#aa88ff;--ui:max(13px,1.05vw)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:var(--base);color:var(--txt);overflow:hidden;overscroll-behavior:none}
 body{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--ui);letter-spacing:.04em;text-transform:uppercase;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:1px solid var(--acc);outline-offset:3px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#gl{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity 1s ease .1s}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;opacity:0;transition:opacity 1s ease .1s}
 html.gl-ready #gl{opacity:1}
 #labs{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.lab{position:absolute;left:0;top:0;transform-origin:0 100%;font-size:max(10px,.78vw);white-space:nowrap;color:var(--txt);opacity:0;transition:opacity .4s;mix-blend-mode:screen;text-shadow:0 0 6px rgba(0,0,0,.6)}
+.lab{position:absolute;left:0;top:0;transform-origin:0 100%;font-size:max(11px,.86vw);white-space:nowrap;color:var(--txt);opacity:0;transition:opacity .4s;mix-blend-mode:screen;text-shadow:0 0 6px rgba(0,0,0,.6)}
 .ui{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 1s ease .3s}
 html.ui-in .ui,html.no-gl .ui{opacity:1}
 .ui>*{pointer-events:auto}
@@ -142,21 +142,21 @@ html.no-gl .ui .nav,html.no-gl .ui .logo{display:none}
 html:has(.ns) body{overflow:auto}
 /* teléfono */
 @media (max-width:759px){
- :root{--ui:max(10px,2.7vw)}
+ :root{--ui:max(11px,3.1vw)}
  #nGrid{left:6%!important;top:4.5%!important}#nInfo{left:auto!important;right:6%!important;top:4.5%!important}
  #nTalk{left:6%!important;top:1.7%!important}#nProj{left:auto!important;right:6%!important;top:1.7%!important}
  .logo{top:1.2%}.logo svg{width:30px}
- .ttl{left:6%;top:82%;font-size:10vw}
+ .ttl{left:6%;top:82%;font-size:11vw}
  .rule{left:6%;top:89%;width:50%}
  .pyr{left:auto;right:1%;top:70%;width:38vw;height:27vw;transform:none}
  .foot{bottom:2.6%}.f-hub,.f-cp,.f-vk{display:none}.f-sfx{left:6%}
- .pal{right:6%;gap:.8em}.pal button{font-size:2.3vw}
+ .pal{right:6%;gap:.8em}.pal button{font-size:2.7vw}
  .ov-grid,.ab-grid{grid-template-columns:1fr;gap:1.6em;padding:12vh 6% 4vh;overflow:auto;align-items:start}
  .ov-img{justify-self:center;height:auto;width:62%;max-height:none}
- .ov-txt h2{font-size:8vw}.desc{font-size:13px}.ab-right p,.ab-right li{font-size:13px}
- .ab-left{gap:1.2em}.ab-right{overflow:visible}.bigq blockquote{font-size:19px}
+ .ov-txt h2{font-size:9vw}.desc{font-size:15px}.ab-right p,.ab-right li{font-size:15px}
+ .ab-left{gap:1.2em}.ab-right{overflow:visible}.bigq blockquote{font-size:21px}
  .close{top:3.2%;right:6%}
- .lab{font-size:9px}
+ .lab{font-size:10.5px}
  .is-grid body::before,.is-grid body::after{content:"";position:fixed;left:0;right:0;z-index:1;pointer-events:none}
  .is-grid body::before{top:0;height:12%;background:linear-gradient(rgba(15,14,20,.94) 55%,transparent)}
  .is-grid body::after{bottom:0;height:8%;background:linear-gradient(transparent,rgba(15,14,20,.94) 60%)}

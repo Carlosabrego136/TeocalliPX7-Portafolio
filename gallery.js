@@ -129,18 +129,18 @@
   var postScene = new THREE.Scene();
   var glassMat = new THREE.ShaderMaterial({
     depthTest: false, depthWrite: false,
-    uniforms: { uScene: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uTime: { value: 0 }, uK: { value: .34 }, uG: { value: 0 } },
+    uniforms: { uScene: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uTime: { value: 0 }, uK: { value: .34 }, uG: { value: 0 }, uRimK: { value: 1 } },
     vertexShader: VERT_Q,
     fragmentShader: [
       'precision highp float;',
-      'uniform sampler2D uScene;uniform vec2 uRes;uniform float uTime,uK,uG;varying vec2 vUv;',
+      'uniform sampler2D uScene;uniform vec2 uRes;uniform float uTime,uK,uG,uRimK;varying vec2 vUv;',
       'float uR;',
       'float sd(vec2 p){vec2 q=abs(p)-uRes*.5+uR;return length(max(q,0.))+min(max(q.x,q.y),0.)-uR;}',
       'vec3 samp(vec2 p){return texture2D(uScene,clamp(p/uRes,vec2(.001),vec2(.999))).rgb;}',
       'void main(){',
       ' vec2 px=vUv*uRes;float mn=min(uRes.x,uRes.y);uR=.22*mn;',
       ' vec2 c=px-uRes*.5;float din=-sd(c);',
-      ' float rim=.17*mn*(1.+.3*smoothstep(.25,0.,vUv.y))*(1.-.7*uG);',
+      ' float rim=.17*mn*(1.+.3*smoothstep(.25,0.,vUv.y))*(1.-.7*uG)*uRimK;',
       ' float t=clamp(1.-din/rim,0.,1.);',
       ' vec2 e=vec2(1.,0.);',
       ' vec2 n=vec2(sd(c+e.xy)-sd(c-e.xy),sd(c+e.yx)-sd(c-e.yx));',
@@ -212,7 +212,8 @@
     rt = new THREE.WebGLRenderTarget(Math.round(W * DPR), Math.round(H * DPR), { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false });
     CARDW = MOB ? .46 : .19; PITCH = MOB ? .49 : .1946;
     curve = MOB ? { topBase: .26, botBase: .60, step: .09, lift: .03, m: 1.6 } : { topBase: .20, botBase: .69, step: .14, lift: .03, m: 1 };
-    glassMat.uniforms.uK.value = MOB ? .19 : .34;
+    glassMat.uniforms.uK.value = MOB ? .10 : .34;
+    glassMat.uniforms.uRimK.value = MOB ? .55 : 1;
     cards.forEach(function (c) {
       var u = c.mat.uniforms;
       u.uRes.value.set(W, H); u.uCardW.value = CARDW * W; u.uPitch.value = PITCH;
@@ -249,7 +250,7 @@
   }
 
   /* ---------- entrada: arrastre, rueda, teclado ---------- */
-  var drag = null, lastMoveT = 0, vel = 0;
+  var drag = null, lastMoveT = 0, vel = 0, gvel = 0;
   function overlayOpen() { return !!overlay; }
   window.addEventListener('wheel', function (e) {
     if (overlayOpen()) return;
@@ -264,7 +265,7 @@
   canvas.addEventListener('pointerdown', function (e) {
     if (overlayOpen()) return;
     drag = { x: e.clientX, y: e.clientY, t0: target, moved: 0, id: e.pointerId, time: performance.now(), type: e.pointerType };
-    vel = 0; lastMoveT = performance.now();
+    vel = 0; gvel = 0; lastMoveT = performance.now();
     try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
     canvas.style.cursor = 'grabbing';
   });
@@ -276,8 +277,9 @@
       vel = (nt - target) / Math.max(1, tn - lastMoveT) * 1000; lastMoveT = tn; target = nt;
     } else if (drag) {
       drag.moved = Math.max(drag.moved, Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y));
-      if (drag.moved > 7) { gridScrollT = clamp(gridScrollT - (e.clientY - (drag.ly == null ? drag.y : drag.ly)), 0, gridMax); }
-      drag.ly = e.clientY;
+      var tn2 = performance.now(), dy = e.clientY - (drag.ly == null ? drag.y : drag.ly);
+      if (drag.moved > 7) { gridScrollT = clamp(gridScrollT - dy, 0, gridMax); gvel = .8 * gvel + .2 * (dy / Math.max(1, tn2 - (drag.lt || drag.time))); }
+      drag.ly = e.clientY; drag.lt = tn2;
     }
     if (!drag || e.pointerType === 'mouse') hoverIdx = pick(hx, hy);
     if (!drag) canvas.style.cursor = hoverIdx >= 0 ? 'pointer' : 'grab';
@@ -286,6 +288,7 @@
     if (!drag) return;
     var d = drag; drag = null; canvas.style.cursor = hoverIdx >= 0 ? 'pointer' : 'grab';
     var tap = d.moved < 7 && performance.now() - d.time < 450;
+    if (!tap && gridTarget) { gridScrollT = clamp(gridScrollT - gvel * 260, 0, gridMax); gvel = 0; return; }
     if (tap) {
       var idx = pick(e.clientX, e.clientY);
       if (idx >= 0) { openDetail(idx); return; }
@@ -416,7 +419,7 @@
     pSpeed += (clamp(speed * 40, 0, 1.6) - pSpeed) * .12;
 
     gridP += ((gridTarget ? 1 : 0) - gridP) * (1 - Math.pow(.88, dt * 60));
-    gridScroll += (gridScrollT - gridScroll) * (1 - Math.pow(.75, dt * 60));
+    gridScroll += (gridScrollT - gridScroll) * (1 - Math.pow(drag ? .25 : .8, dt * 60));
     uBase.x += (baseTarget.x - uBase.x) * .05; uBase.y += (baseTarget.y - uBase.y) * .05; uBase.z += (baseTarget.z - uBase.z) * .05;
 
     // posiciones, reveal y hover
